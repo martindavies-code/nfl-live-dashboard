@@ -231,8 +231,8 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
     kickoffUtc: '2026-09-27T17:00Z',
   },
   '2026_REG_3_NE_JAX': {
-    videoId: 'MmmSabOctE8',
-    title: 'Tom Brady Highlights (Week 3) | Jaguars vs. Patriots | NFL',
+    videoId: 'Oi9HQlp-ysA',
+    title: 'New England Patriots vs Jacksonville Jaguars Game Highlights | 2026 NFL Season Week 3',
     kickoffUtc: '2026-09-27T17:00Z',
   },
   '2026_REG_3_MIN_TB': {
@@ -874,7 +874,7 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
   },
 
   // =========================================================================
-  // 2026 Regular Season - Week 12 (4 Official NFL Highlights)
+  // 2026 Regular Season - Week 12 (5 Official NFL Highlights)
   // =========================================================================
   '2026_REG_12_GB_LAR': {
     videoId: '__40m4hxmdA',
@@ -895,6 +895,11 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
     videoId: 'WDYynoHb2Bs',
     title: 'Kansas City Chiefs vs Buffalo Bills Thanksgiving Day Game Highlights | 2026 NFL Season Week 12',
     kickoffUtc: '2026-11-27T01:20Z',
+  },
+  '2026_REG_12_DEN_PIT': {
+    videoId: 'MafaSaRZiBg',
+    title: 'Denver Broncos vs. Pittsburgh Steelers Game Highlights | NFL 2026 Season Week 12',
+    kickoffUtc: '2026-11-27T20:00Z',
   },
 
 }
