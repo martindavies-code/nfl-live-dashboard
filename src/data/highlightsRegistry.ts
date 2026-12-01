@@ -874,7 +874,7 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
   },
 
   // =========================================================================
-  // 2026 Regular Season - Week 12 (5 Official NFL Highlights)
+  // 2026 Regular Season - Week 12 (15 Official NFL Highlights)
   // =========================================================================
   '2026_REG_12_GB_LAR': {
     videoId: '__40m4hxmdA',
@@ -900,6 +900,56 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
     videoId: 'MafaSaRZiBg',
     title: 'Denver Broncos vs. Pittsburgh Steelers Game Highlights | NFL 2026 Season Week 12',
     kickoffUtc: '2026-11-27T20:00Z',
+  },
+  '2026_REG_12_NO_CIN': {
+    videoId: 'q_oHaSZLQ4Y',
+    title: 'New Orleans Saints vs. Cincinnati Bengals Game Highlights | NFL 2026 Season Week 12',
+    kickoffUtc: '2026-11-29T18:00Z',
+  },
+  '2026_REG_12_NYG_IND': {
+    videoId: 'rNUTGdo8t0Q',
+    title: 'New York Giants vs. Indianapolis Colts Game Highlights | NFL 2026 Season Week 12',
+    kickoffUtc: '2026-11-29T18:00Z',
+  },
+  '2026_REG_12_NYJ_MIA': {
+    videoId: 'Y9Ne4bTAgPg',
+    title: 'New York Jets vs Miami Dolphins Game Highlights | 2026 NFL Season Week 12',
+    kickoffUtc: '2026-11-29T18:00Z',
+  },
+  '2026_REG_12_ATL_MIN': {
+    videoId: 'PZbioPAkTXA',
+    title: 'Atlanta Falcons vs. Minnesota Vikings Game Highlights | NFL 2026 Season Week 12',
+    kickoffUtc: '2026-11-29T18:00Z',
+  },
+  '2026_REG_12_TEN_JAX': {
+    videoId: 'Avdf5AnKaFc',
+    title: 'Tennessee Titans vs Jacksonville Jaguars Game Highlights | 2026 NFL Season Week 12',
+    kickoffUtc: '2026-11-29T18:00Z',
+  },
+  '2026_REG_12_BAL_HOU': {
+    videoId: '2UOGxHxrq1w',
+    title: 'Baltimore Ravens vs. Houston Texans Game Highlights | NFL 2026 Season Week 12',
+    kickoffUtc: '2026-11-29T18:00Z',
+  },
+  '2026_REG_12_NE_LAC': {
+    videoId: '4y8FKixkDjA',
+    title: 'New England Patriots vs Los Angeles Chargers Game Highlights | 2026 NFL Season Week 12',
+    kickoffUtc: '2026-11-29T21:05Z',
+  },
+  '2026_REG_12_WSH_ARI': {
+    videoId: 'ARgv6d60ExE',
+    title: 'Washington Commanders vs Arizona Cardinals Game Highlights | 2026 NFL Season Week 12',
+    kickoffUtc: '2026-11-29T21:25Z',
+  },
+  '2026_REG_12_SEA_SF': {
+    videoId: 'aVuLEYcBGtQ',
+    title: 'Seattle Seahawks vs. San Francisco 49ers Game Highlights | NFL 2026 Season Week 12',
+    kickoffUtc: '2026-11-29T21:25Z',
+  },
+  '2026_REG_12_LV_CLE': {
+    videoId: 'zjQTltMC81E',
+    title: 'Las Vegas Raiders vs Cleveland Browns Game Highlights | 2026 NFL Season Week 12',
+    kickoffUtc: '2026-11-30T01:20Z',
   },
 
 }
