@@ -1,3 +1,31 @@
+# HANDOVER - 2026-12-02 Week 13 announcer crews + audit fix
+
+Pushed straight to `main` (d8a9336) by Instinct after the 01:43 UTC scheduled audit failed: every Week 13 game was MISSING from the registry and KC@LAR kicked off within the 72h loud-failure window. Issue #14 ("Announcer crews missing") opened by the workflow, then auto-closed by the green re-run.
+
+## What changed
+
+- `src/data/announcerRegistry.ts`: added all 14 verified Week 13 entries (season 2026, week 13).
+- Primary source for the full slate: TheListWire / USA Today, "NFL Week 13 announcers schedule" (published 30 Nov 2026). Five games cross-checked against independent team/network sources, recorded per entry: WSH@TEN (tennesseetitans.com), BUF@NE (NBC Sports Boston), HOU@PIT (NBC Sports Pressbox), DAL@SEA (seahawks.com), KC@LAR (permanent TNF crew, amazon.com/tnf).
+- KC@LAR (Thu 3 Dec, Prime Video) now resolves from the registry with real sources; the hardcoded permanent-crew fallback in `broadcastInfo.ts` is no longer the display path for it.
+
+## Why discovery missed Week 13
+
+- The 01:43 run's per-week search found no W13 article. Bing RSS surfaced a Yahoo URL with a week-13 slug (`tv-broadcast-map-nfl-week-133041438.html`) that actually contains the stale Week 12 article; the parser correctly matched 0 W13 pairings from it.
+- Awful Announcing's NFL Week 13 schedule piece was not yet published at run time (their W12 one was 24 Nov). TheListWire (30 Nov) is not in the discovery source set and 402s direct fetches from some networks, so it cannot be relied on as an automated source.
+- TheListWire link is recorded on every W13 entry but was NOT added to `scripts/announcer-sources.json` (it 402s; would only add skip noise to future runs).
+- Note for future weeks: entries already in the registry are skipped by `update-announcers.mjs`, so if Awful Announcing's W13 piece disagrees with any of these crews it will NOT auto-merge - check manually.
+
+## Checks
+
+- `npm test` 259/259, `npm run build` clean.
+- `node scripts/audit-announcers.mjs --within-hours 72 --weeks 2` passes locally; W14 games still MISSING (crews unpublished, outside 72h - expected).
+- Push-triggered audit run 46790588096 green; issue #14 auto-closed; deploy run 46790587925 succeeded; live bundle `announcer-registry-lRh5wBX7.js` on GitHub Pages contains the W13 crews (spot-checked "Robert Turbin").
+
+## Limits
+
+- Nine Sunday W13 games rest on TheListWire alone until Awful Announcing/Yahoo publish their Week 13 pieces; crews can still change (flex/late assignments) - the scheduled audit re-checks network and kickoff drift against ESPN.
+- W14 untouched; the normal discovery cycle covers it once articles publish.
+
 # HANDOVER - 2026-11-20 dataset and power rankings refresh
 
 Branch `chore/data-refresh-2026-11-20`. Requested by Martin on WhatsApp (20 Nov 2026, "okay do that refresh") after the provenance pass disclosed the stale dataset and ranks.
