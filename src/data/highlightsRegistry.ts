@@ -874,7 +874,7 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
   },
 
   // =========================================================================
-  // 2026 Regular Season - Week 12 (15 Official NFL Highlights)
+  // 2026 Regular Season - Week 12 (16 Official NFL Highlights)
   // =========================================================================
   '2026_REG_12_GB_LAR': {
     videoId: '__40m4hxmdA',
@@ -950,6 +950,11 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
     videoId: 'zjQTltMC81E',
     title: 'Las Vegas Raiders vs Cleveland Browns Game Highlights | 2026 NFL Season Week 12',
     kickoffUtc: '2026-11-30T01:20Z',
+  },
+  '2026_REG_12_CAR_TB': {
+    videoId: 'xKogXztzgqM',
+    title: 'Carolina Panthers vs Tampa Bay Buccaneers Game Highlights | 2026 NFL Season Week 12',
+    kickoffUtc: '2026-12-01T01:15Z',
   },
 
 }
