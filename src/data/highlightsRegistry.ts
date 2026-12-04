@@ -957,6 +957,15 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
     kickoffUtc: '2026-12-01T01:15Z',
   },
 
+  // =========================================================================
+  // 2026 Regular Season - Week 13 (1 Official NFL Highlights)
+  // =========================================================================
+  '2026_REG_13_KC_LAR': {
+    videoId: 'Aqp5ymHFC0o',
+    title: 'Kansas City Chiefs vs Los Angeles Rams Game Highlights | 2026 NFL Season Week 13',
+    kickoffUtc: '2026-12-04T01:15Z',
+  },
+
 }
 
 /**
