@@ -453,8 +453,8 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
     kickoffUtc: '2026-10-18T17:00Z',
   },
   '2026_REG_6_NYJ_NE': {
-    videoId: 'CDcGaEkMy6s',
-    title: 'New York Jets vs New England Patriots Game Highlights | 2026 NFL Season Week 6',
+    videoId: 'Px2F4odJR8o',
+    title: 'Patriots vs. Jets | NFL Week 6 Game Highlights',
     kickoffUtc: '2026-10-18T17:00Z',
   },
   '2026_REG_6_TEN_IND': {
