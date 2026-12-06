@@ -453,8 +453,8 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
     kickoffUtc: '2026-10-18T17:00Z',
   },
   '2026_REG_6_NYJ_NE': {
-    videoId: 'Px2F4odJR8o',
-    title: 'Patriots vs. Jets | NFL Week 6 Game Highlights',
+    videoId: 'CDcGaEkMy6s',
+    title: 'New York Jets vs New England Patriots Game Highlights | 2026 NFL Season Week 6',
     kickoffUtc: '2026-10-18T17:00Z',
   },
   '2026_REG_6_TEN_IND': {
@@ -958,12 +958,17 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
   },
 
   // =========================================================================
-  // 2026 Regular Season - Week 13 (1 Official NFL Highlights)
+  // 2026 Regular Season - Week 13 (2 Official NFL Highlights)
   // =========================================================================
   '2026_REG_13_KC_LAR': {
     videoId: 'Aqp5ymHFC0o',
     title: 'Kansas City Chiefs vs Los Angeles Rams Game Highlights | 2026 NFL Season Week 13',
     kickoffUtc: '2026-12-04T01:15Z',
+  },
+  '2026_REG_13_LAC_TB': {
+    videoId: '_UP48qaMG48',
+    title: 'Buccaneers vs. Chargers | NFL Week 13 Game Highlights',
+    kickoffUtc: '2026-12-06T18:00Z',
   },
 
 }
