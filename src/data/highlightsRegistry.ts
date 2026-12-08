@@ -958,7 +958,7 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
   },
 
   // =========================================================================
-  // 2026 Regular Season - Week 13 (13 Official NFL Highlights)
+  // 2026 Regular Season - Week 13 (14 Official NFL Highlights)
   // =========================================================================
   '2026_REG_13_KC_LAR': {
     videoId: 'Aqp5ymHFC0o',
@@ -1024,6 +1024,11 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
     videoId: 'RwSes5_Izy8',
     title: 'Houston Texans vs Pittsburgh Steelers Game Highlights | 2026 NFL Season Week 13',
     kickoffUtc: '2026-12-07T01:20Z',
+  },
+  '2026_REG_13_DAL_SEA': {
+    videoId: 'Oic-NnPrJcU',
+    title: 'Dallas Cowboys vs Seattle Seahawks Game Highlights | 2026 NFL Season Week 13',
+    kickoffUtc: '2026-12-08T01:15Z',
   },
 
 }
