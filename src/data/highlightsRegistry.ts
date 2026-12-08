@@ -958,7 +958,7 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
   },
 
   // =========================================================================
-  // 2026 Regular Season - Week 13 (2 Official NFL Highlights)
+  // 2026 Regular Season - Week 13 (13 Official NFL Highlights)
   // =========================================================================
   '2026_REG_13_KC_LAR': {
     videoId: 'Aqp5ymHFC0o',
@@ -966,9 +966,64 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
     kickoffUtc: '2026-12-04T01:15Z',
   },
   '2026_REG_13_LAC_TB': {
-    videoId: '_UP48qaMG48',
-    title: 'Buccaneers vs. Chargers | NFL Week 13 Game Highlights',
+    videoId: 'lGe23MskN8Y',
+    title: 'Los Angeles Chargers vs Tampa Bay Buccaneers Highlights | 2026 NFL Season Week 13',
     kickoffUtc: '2026-12-06T18:00Z',
+  },
+  '2026_REG_13_DET_ATL': {
+    videoId: 'faARBmYfDtM',
+    title: 'Detroit Lions vs. Atlanta Falcons Game Highlights | NFL 2026 Season Week 13',
+    kickoffUtc: '2026-12-06T18:00Z',
+  },
+  '2026_REG_13_JAX_CHI': {
+    videoId: 'JeCHKnM9n0k',
+    title: 'Jacksonville Jaguars vs Chicago Bears Game Highlights | 2026 NFL Season Week 13',
+    kickoffUtc: '2026-12-06T18:00Z',
+  },
+  '2026_REG_13_WSH_TEN': {
+    videoId: 'R_bnzX7wLgg',
+    title: 'Washington Commanders vs Tennessee Titans Game Highlights | 2026 NFL Season Week 13',
+    kickoffUtc: '2026-12-06T18:00Z',
+  },
+  '2026_REG_13_CIN_CLE': {
+    videoId: 'M6LbjW0tMg4',
+    title: 'Cincinatti Bengals vs. Cleveland Browns Game Highlights | NFL 2026 Season Week 13',
+    kickoffUtc: '2026-12-06T18:00Z',
+  },
+  '2026_REG_13_GB_NO': {
+    videoId: 'PAkhv-yDP8c',
+    title: 'Green Bay Packers vs. New Orleans Saints Game Highlights | NFL 2026 Season Week 13',
+    kickoffUtc: '2026-12-06T18:00Z',
+  },
+  '2026_REG_13_SF_NYG': {
+    videoId: 'q3QIHoo82js',
+    title: 'San Francisco 49ers vs. New York Giants Game Highlights | NFL 2026 Season Week 13',
+    kickoffUtc: '2026-12-06T18:00Z',
+  },
+  '2026_REG_13_MIA_DEN': {
+    videoId: 'OSeIPtGmx6o',
+    title: 'Miami Dolphins vs. Denver Broncos Game Highlights | NFL 2026 Season Week 13',
+    kickoffUtc: '2026-12-06T21:05Z',
+  },
+  '2026_REG_13_PHI_ARI': {
+    videoId: 'ZI_ud5eIe1c',
+    title: 'Philadelphia Eagles vs Arizona Cardinals Game Highlights | 2026 NFL Season Week 13',
+    kickoffUtc: '2026-12-06T21:05Z',
+  },
+  '2026_REG_13_BUF_NE': {
+    videoId: 'i4tYnf3BbyY',
+    title: 'Buffalo Bills vs New England Patriots Game Highlights | 2026 NFL Season Week 13',
+    kickoffUtc: '2026-12-06T21:25Z',
+  },
+  '2026_REG_13_CAR_MIN': {
+    videoId: '1ptu5AHC09w',
+    title: 'Carolina Panthers vs Minnesota Vikings Game Highlights | 2026 NFL Season Week 13',
+    kickoffUtc: '2026-12-06T21:25Z',
+  },
+  '2026_REG_13_HOU_PIT': {
+    videoId: 'RwSes5_Izy8',
+    title: 'Houston Texans vs Pittsburgh Steelers Game Highlights | 2026 NFL Season Week 13',
+    kickoffUtc: '2026-12-07T01:20Z',
   },
 
 }
