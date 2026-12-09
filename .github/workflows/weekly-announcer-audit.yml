@@ -108,29 +108,35 @@ jobs:
           AUDIT_EXIT=$?
           set -e
 
+          # Missing crews are warnings, not failures: maintain one persistent tracking
+          # issue (reopened, never duplicated) and only fail the run for hard errors.
           ISSUE_TITLE="Announcer crews missing"
-          OPEN_NUM=$(gh issue list --state open --search "\"$ISSUE_TITLE\" in:title" --json number,title --jq ".[] | select(.title == \"$ISSUE_TITLE\") | .number" | head -n 1)
-
-          if [ "$AUDIT_EXIT" -eq 0 ]; then
-            if [ -n "$OPEN_NUM" ]; then
-              gh issue close "$OPEN_NUM" --comment "✅ Announcer audit passed: every game kicking off within 72 hours now has a verified crew in \`src/data/announcerRegistry.ts\`."
-            fi
-            exit 0
-          fi
+          ISSUE_JSON=$(gh issue list --state all --search "\"$ISSUE_TITLE\" in:title" --json number,title,state --limit 20)
+          OPEN_NUM=$(echo "$ISSUE_JSON" | jq -r ".[] | select(.title == \"$ISSUE_TITLE\" and .state == \"OPEN\") | .number" | head -n 1)
+          ANY_NUM=$(echo "$ISSUE_JSON" | jq -r ".[] | select(.title == \"$ISSUE_TITLE\") | .number" | head -n 1)
 
           export AUDIT_EXIT
           node -e '
             const fs = require("node:fs");
             const audit = fs.existsSync("/tmp/announcer-audit-report.json")
               ? JSON.parse(fs.readFileSync("/tmp/announcer-audit-report.json", "utf8"))
-              : { missingSoon: [], errors: ["Audit exited with code " + process.env.AUDIT_EXIT] };
-            const lines = [
-              "Automated announcer audit failed (`exit " + process.env.AUDIT_EXIT + "`).",
-              "",
-              "Workflow run: " + process.env.RUN_URL,
-              "",
-            ];
-            if (audit.missingSoon && audit.missingSoon.length) {
+              : { missingSoon: [], errors: ["Audit exited with code " + process.env.AUDIT_EXIT + " and wrote no report"] };
+            const hasMissing = (audit.missingSoon || []).length > 0;
+            const hasErrors = (audit.errors || []).length > 0;
+            const lines = [];
+            if (process.env.AUDIT_EXIT !== "0") {
+              lines.push("Automated announcer audit failed (`exit " + process.env.AUDIT_EXIT + "`).", "");
+            } else {
+              lines.push(
+                "Tracking issue for games kicking off within 72 hours whose announcer crews are not yet verified.",
+                "",
+                "Missing crews are warnings, not failures: the audit stays green while this list is non-empty, " +
+                  "and the dashboard shows \"Crew not yet published\" for these games. No unverified crew is ever displayed.",
+                ""
+              );
+            }
+            lines.push("Workflow run: " + process.env.RUN_URL, "");
+            if (hasMissing) {
               lines.push("### Games within 72h missing verified crews");
               for (const m of audit.missingSoon) {
                 const why = m.detail ? `${m.reason} — ${m.detail}` : m.reason;
@@ -138,19 +144,27 @@ jobs:
               }
               lines.push("");
             }
-            if (audit.errors && audit.errors.length) {
+            if (hasErrors) {
               lines.push("### Audit errors");
               for (const e of audit.errors) lines.push(`- ${e}`);
               lines.push("");
             }
             lines.push("See README.md for manual fallback instructions (`scripts/announcer-sources.json`, `workflow_dispatch` `url` input, or updating `src/data/announcerRegistry.ts`).");
             fs.writeFileSync("/tmp/announcer-issue-body.md", lines.join("\n"));
+            fs.writeFileSync("/tmp/announcer-issue-needed", hasMissing || hasErrors ? "yes" : "no");
           '
 
-          if [ -n "$OPEN_NUM" ]; then
-            gh issue edit "$OPEN_NUM" --body-file /tmp/announcer-issue-body.md
-          else
-            gh issue create --title "$ISSUE_TITLE" --body-file /tmp/announcer-issue-body.md
+          if [ "$(cat /tmp/announcer-issue-needed)" = "yes" ]; then
+            if [ -n "$OPEN_NUM" ]; then
+              gh issue edit "$OPEN_NUM" --body-file /tmp/announcer-issue-body.md
+            elif [ -n "$ANY_NUM" ]; then
+              gh issue reopen "$ANY_NUM"
+              gh issue edit "$ANY_NUM" --body-file /tmp/announcer-issue-body.md
+            else
+              gh issue create --title "$ISSUE_TITLE" --body-file /tmp/announcer-issue-body.md
+            fi
+          elif [ -n "$OPEN_NUM" ]; then
+            gh issue close "$OPEN_NUM" --comment "✅ Announcer audit clean: every game kicking off within 72 hours has a verified crew in \`src/data/announcerRegistry.ts\`."
           fi
 
           exit "$AUDIT_EXIT"
