@@ -14,6 +14,6 @@ Ahead of every NFL weekend slate (specifically on Thursday or Friday mornings):
 3. **Registry Update**:
    Add every verified game to `src/data/announcerRegistry.ts` under the respective season and week, including play-by-play, analysts, sideline reporters, and source URLs.
 4. **Automated Audit**:
-   Run `npm run audit:announcers` to verify that 100% of upcoming games kicking off within 72 hours have verified crews and zero placeholder or drift errors.
+   Run `npm run audit:announcers` to check upcoming games kicking off within 72 hours against the registry. A game with no verified crew is a warning (exit 0) — the dashboard shows "Crew not yet published" and never guesses; the workflow tracks these in its single `Announcer crews missing` issue without failing. The audit exits non-zero only for hard errors: placeholder, network-mismatch or drift errors, a registry entry ESPN doesn't recognise, or ESPN being unreachable.
 5. **Continuous Verification**:
    Always run `npm test` and `node scripts/sync.mjs` to keep the live GitHub Pages dashboard updated before the Thursday Night Football kickoff.

@@ -2,19 +2,29 @@
 /**
  * Live announcer audit.
  *
- * Compares the fact-checked registry (src/data/announcerRegistry.ts) with ESPN's live schedule and
- * FAILS (exit 1) when:
- *   - a game kicking off within --within-hours (default 72) has no verified crew yet
+ * Compares the fact-checked registry (src/data/announcerRegistry.ts) with ESPN's live schedule.
+ *
+ * WARNINGS (exit 0, tracked in the single "Announcer crews missing" issue):
+ *   - a game kicking off within --within-hours (default 72) has no verified crew yet.
+ *     Missing crews are expected while networks have not published pairings; the dashboard
+ *     shows "Crew not yet published" for those games and never guesses a crew, so a missing
+ *     crew alone never fails the workflow (and never sends a failure email).
+ *
+ * HARD FAILURES (exit 1):
  *   - a registry entry names a matchup that is not on ESPN's schedule for that week (typo / wrong week)
  *   - a registry entry's network disagrees with ESPN's listed network
  *   - a game's kickoff moved by > 30 min since the crew was verified (flex scheduling => re-verify)
- * Exits 2 if ESPN cannot be reached, so a scheduled run can never go green silently.
+ *
+ * Exits 2 if ESPN cannot be reached or the audit otherwise crashes, so a scheduled run can
+ * never go green silently.
  *
  * Usage:
  *   npm run audit:announcers
  *   npm run audit:announcers -- --within-hours 72 --weeks 2 [--report-file out.json] [--update-report update.json]
  */
 import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { ANNOUNCER_REGISTRY, findVerifiedCrew, normalizeTeamAbbr } from '../src/data/announcerRegistry.ts'
 import { resolveTargetWeeks } from './update-announcers.mjs'
 
@@ -75,31 +85,40 @@ function writeAuditReport(payload) {
   fs.writeFileSync(REPORT_FILE, JSON.stringify(payload, null, 2), 'utf8')
 }
 
-async function main() {
-  const first = await fetchJson(BASE)
-  const targetWeeks = resolveTargetWeeks(first, { weeks: WEEKS_AHEAD })
-  const updateReasons = loadUpdateReasons()
-
-  const games = []
-  for (const target of targetWeeks) {
-    const isDefault = target.seasonType === (first.season?.type ?? 2) && target.week === first.week?.number
-    const data = isDefault ? first : await fetchJson(`${BASE}?seasontype=${target.seasonType}&week=${target.week}`)
-    for (const e of data.events || []) games.push(summarise(e, target.season, target.week))
+/**
+ * Pure classification of scheduled games against the registry. Exported for tests.
+ *
+ * @param {Array} games summarised ESPN games ({season, week, away, home, kickoff, networks, name})
+ * @param {object} opts
+ * @param {number} opts.now epoch ms to measure kickoff distance from
+ * @param {number} opts.withinHours warning window before kickoff
+ * @param {Map} opts.updateReasons updater unmatched reasons keyed by season|week|teamA|teamB (sorted teams)
+ * @param {Function} opts.findEntry (season, week, away, home) => registry entry | undefined
+ * @param {Array} opts.registryEntries registry rows checked against ESPN's schedule
+ * @returns {{rows: Array, missingSoon: Array, errors: string[]}}
+ */
+export function evaluateGames(
+  games,
+  {
+    now,
+    withinHours = WITHIN_HOURS,
+    updateReasons = new Map(),
+    findEntry = findVerifiedCrew,
+    registryEntries = ANNOUNCER_REGISTRY,
   }
-
-  const now = Date.now()
+) {
   const errors = []
   const missingSoon = []
   const rows = []
 
   for (const g of games) {
-    const entry = findVerifiedCrew(g.season, g.week, g.away, g.home)
+    const entry = findEntry(g.season, g.week, g.away, g.home)
     const hours = (Date.parse(g.kickoff) - now) / 3600000
     let status = 'verified'
 
     if (!entry) {
       status = hours < -4 ? 'played (no crew recorded)' : 'MISSING'
-      if (hours >= -4 && hours <= WITHIN_HOURS) {
+      if (hours >= -4 && hours <= withinHours) {
         const key = `${g.season}|${g.week}|${[g.away, g.home].sort().join('|')}`
         const updateInfo = updateReasons.get(key)
         missingSoon.push({
@@ -128,54 +147,85 @@ async function main() {
   // Registry entries in the audited weeks that ESPN doesn't recognise
   const scheduled = new Set(games.map((g) => `${g.season}|${g.week}|${[g.away, g.home].sort().join('|')}`))
   const auditedWeeks = new Set(games.map((g) => `${g.season}|${g.week}`))
-  for (const e of ANNOUNCER_REGISTRY) {
+  for (const e of registryEntries) {
     if (!auditedWeeks.has(`${e.season}|${e.week}`)) continue
     if (!scheduled.has(`${e.season}|${e.week}|${[e.away, e.home].sort().join('|')}`)) {
       errors.push(`Registry entry ${e.season} W${e.week} ${e.away}@${e.home} is not on ESPN's schedule — wrong teams or week?`)
     }
   }
 
+  return { rows, missingSoon, errors }
+}
+
+async function main() {
+  const first = await fetchJson(BASE)
+  const targetWeeks = resolveTargetWeeks(first, { weeks: WEEKS_AHEAD })
+  const updateReasons = loadUpdateReasons()
+
+  const games = []
+  for (const target of targetWeeks) {
+    const isDefault = target.seasonType === (first.season?.type ?? 2) && target.week === first.week?.number
+    const data = isDefault ? first : await fetchJson(`${BASE}?seasontype=${target.seasonType}&week=${target.week}`)
+    for (const e of data.events || []) games.push(summarise(e, target.season, target.week))
+  }
+
+  const { rows, missingSoon, errors } = evaluateGames(games, {
+    now: Date.now(),
+    withinHours: WITHIN_HOURS,
+    updateReasons,
+  })
+
   console.table(rows)
 
   for (const m of missingSoon) {
     const why = m.detail ? `${m.reason} (${m.detail})` : m.reason
-    errors.push(
-      `No verified announcers for ${m.name} (W${m.week}) — kicks off ${m.hours < 0 ? 'now/started' : `in ${m.hours.toFixed(1)}h`} — reason: ${why}.`
+    console.warn(
+      `⚠️  No verified announcers for ${m.name} (W${m.week}) — kicks off ${m.hours < 0 ? 'now/started' : `in ${m.hours.toFixed(1)}h`} — reason: ${why}. ` +
+        'Warning only: the dashboard shows "Crew not yet published" for this game and the audit does not fail.'
     )
   }
 
+  // Missing crews never fail the audit: the report carries them either way so the workflow
+  // can maintain its single tracking issue. Only hard errors fail.
+  const status = errors.length ? 'fail' : 'pass'
+  writeAuditReport({
+    status,
+    generatedAt: new Date().toISOString(),
+    withinHours: WITHIN_HOURS,
+    missingSoon,
+    errors,
+  })
+
   if (errors.length) {
-    writeAuditReport({
-      status: 'fail',
-      generatedAt: new Date().toISOString(),
-      withinHours: WITHIN_HOURS,
-      missingSoon,
-      errors,
-    })
-    console.error(`\n❌ Announcer audit failed (${errors.length}):`)
+    console.error(`\n❌ Announcer audit failed (${errors.length} hard error(s)):`)
     for (const e of errors) console.error(`  - ${e}`)
     process.exitCode = 1
     return
   }
 
-  writeAuditReport({
-    status: 'pass',
-    generatedAt: new Date().toISOString(),
-    withinHours: WITHIN_HOURS,
-    missingSoon: [],
-    errors: [],
-  })
+  if (missingSoon.length) {
+    console.log(
+      `\n✅ Announcer audit passed with ${missingSoon.length} warning(s): ` +
+        `${missingSoon.length} game(s) within ${WITHIN_HOURS}h still need a verified crew ` +
+        `(tracked in the "Announcer crews missing" issue; no unverified crew is ever displayed).`
+    )
+    return
+  }
+
   console.log(`\n✅ Announcer audit passed: every game within ${WITHIN_HOURS}h has a verified crew.`)
 }
 
-main().catch((err) => {
-  writeAuditReport({
-    status: 'error',
-    generatedAt: new Date().toISOString(),
-    withinHours: WITHIN_HOURS,
-    missingSoon: [],
-    errors: [`Announcer audit could not run: ${err.message}`],
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+if (isMain) {
+  main().catch((err) => {
+    writeAuditReport({
+      status: 'error',
+      generatedAt: new Date().toISOString(),
+      withinHours: WITHIN_HOURS,
+      missingSoon: [],
+      errors: [`Announcer audit could not run: ${err.message}`],
+    })
+    console.error('❌ Announcer audit could not run:', err.message)
+    process.exitCode = 2
   })
-  console.error('❌ Announcer audit could not run:', err.message)
-  process.exitCode = 2
-})
+}
