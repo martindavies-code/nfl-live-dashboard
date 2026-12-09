@@ -12,6 +12,7 @@ import {
   reconcileWeek,
   discoverArticles,
   canonicalNetwork,
+  programmingInsiderUrl,
 } from './update-announcers.mjs'
 
 const YAHOO_WEEK12_FIXTURE = `
@@ -312,4 +313,33 @@ test('Helper invariants: parseCrew role normalization and canonicalNetwork cover
     hasRoleTags: true,
   })
   assert.equal(crewsAgree(noComma, parseCrew('Kevin Burkhardt, Tom Brady, Erin Andrews')), true)
+})
+
+const PROGRAMMING_INSIDER_FIXTURE = `
+<!doctype html><html><head><title>NFL 2026 Regular Season Week 14 TV and Announcer Schedule - Programming Insider</title></head>
+<body>
+<h3>Minnesota Vikings at New England Patriots [Prime Video, 8:15p (ET)]</h3>
+<p>also on KMSP (FOX-9) in Minneapolis and WCVB (ABC-5) in Boston</p>
+<p>Announcers: Al Michaels (play-by-play), Kirk Herbstreit (analyst), Kaylee Hartung (reporter)</p>
+<h3>Tampa Bay Buccaneers at Baltimore Ravens [FOX, 1:00p (ET)]</h3>
+<p>Announcers: Kevin Kugler (play-by-play), Daryl Johnston (analyst), Allison Williams (reporter)</p>
+</body></html>`
+
+test('parses the Programming Insider layout with "8:15p (ET)" kickoff times', () => {
+  const art = parseArticle(PROGRAMMING_INSIDER_FIXTURE, 'https://programminginsider.com/nfl-2026-regular-season-week-14-tv-and-announcer-schedule/')
+  assert.equal(art.pairings.size, 2)
+  const mne = art.pairings.get('MIN|NE')
+  assert.equal(mne.crew.playByPlay, 'Al Michaels')
+  assert.deepEqual(mne.crew.analysts, ['Kirk Herbstreit'])
+  assert.equal(art.pairings.get('BAL|TB').crew.playByPlay, 'Kevin Kugler')
+})
+
+test('Programming Insider weekly URL is predictable and always offered as a candidate', async () => {
+  const url = programmingInsiderUrl(2026, 15)
+  assert.equal(url, 'https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/')
+  const failFetch = async () => {
+    throw new Error('offline')
+  }
+  const found = await discoverArticles(15, { season: 2026, fetchFn: failFetch, sourcesFile: '/nonexistent.json' })
+  assert.ok(found.some((c) => c.url === url))
 })

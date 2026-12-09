@@ -94,7 +94,7 @@ const KNOWN_SIDELINE = new Set([
 ])
 
 const TBA_RE = /\b(TBA|TBD|TO BE ANNOUNCED)\b/i
-const KICKOFF_TIME_RE = /\b\d{1,2}(:\d{2})?\s*[ap]\.?m\.?/i
+const KICKOFF_TIME_RE = /\b\d{1,2}(:\d{2})?\s*[ap]\.?m\.?|\b\d{1,2}:\d{2}\s*[ap]\b/i
 const NETWORK_WORD_RE = /\b(Amazon Prime(?: Video)?|Prime Video|Netflix|Peacock|YouTube(?:\s*TV)?|NBC|CBS|FOX|ESPN(?:\s*\/\s*ABC)?|ABC|NFL\s*Network|NFLN)\b/i
 const ALTCAST_SUFFIX_RE = /;\s*(?:Field Pass|ManningCast|Toy Story|Simpsons|Funday|Alt-?Cast|Spanish|Deportes|ESPN2|ESPNU|Westwood One|SiriusXM).*$/i
 
@@ -381,6 +381,9 @@ export function parseArticle(html, url = '') {
   }
 }
 
+export const programmingInsiderUrl = (season, week) =>
+  `https://programminginsider.com/nfl-${season}-regular-season-week-${week}-tv-and-announcer-schedule/`
+
 export function loadManualSources(sourcesFile = SOURCES_FILE, week = null) {
   if (!fs.existsSync(sourcesFile)) return []
   let raw
@@ -438,6 +441,7 @@ function isCandidateArticleUrl(url) {
   if (/^https:\/\/awfulannouncing\.com\/nfl\//.test(url)) return true
   if (/^https:\/\/[a-z0-9-]+\.usatoday\.com\/story\/sports\/nfl\//.test(url)) return true
   if (/^https:\/\/www\.beaconjournal\.com\/story\/sports\/nfl\//.test(url)) return true
+  if (/^https:\/\/programminginsider\.com\/nfl-\d{4}-regular-season-week-\d{1,2}-tv-and-announcer-schedule\/?$/.test(url)) return true
   return false
 }
 
@@ -509,6 +513,11 @@ export async function discoverArticles(week, options = {}) {
       score: 90,
     })
   }
+
+  // Programming Insider publishes a predictable per-week URL. Always try it so a second independent
+  // source is available even when search discovery misses (it is skipped later if the page 404s or
+  // targets another week).
+  addCandidate(programmingInsiderUrl(season, week), { origin: 'programming-insider', label: 'Programming Insider', score: 80 })
 
   // If explicit --url overrides were supplied and we aren't asked to search further, return manual first
   // (We still allow search discovery if only 1 URL was passed and confirmSingleSource is false, so a 2nd source can be discovered!)
