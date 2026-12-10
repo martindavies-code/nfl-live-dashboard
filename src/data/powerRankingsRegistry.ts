@@ -2,7 +2,11 @@
  * Authoritative NFL Power Rankings Registry
  *
  * Ingests and maintains weekly NFL Power Rankings sourced directly from authoritative
- * published sports media (Yahoo Sports, FanSided, AP, and major sports editorial consensus).
+ * published sports media. Refreshed automatically by the Weekly NFL Power Rankings
+ * workflow (.github/workflows/weekly-power-rankings.yml), which runs
+ * scripts/update-power-rankings.mjs against the CBS Sports rankings page and the
+ * USA TODAY ballot (via Yahoo Sports syndication). Weeks with multiple valid ballots
+ * are merged into a mean-rank consensus with per-source ranks recorded per team.
  *
  * Each edition records:
  *  - season & week number
@@ -27,6 +31,8 @@ export interface TeamPowerRankingEntry {
   previousRank?: number
   change?: number // positive = rose, negative = fell, 0 = unchanged
   note?: string
+  /** Per-ballot ranks when the edition is a multi-source consensus (publisher -> rank). */
+  sourceRanks?: Record<string, number>
 }
 
 export interface WeeklyPowerRankingsEdition {
@@ -34,6 +40,10 @@ export interface WeeklyPowerRankingsEdition {
   week: number
   verifiedOn: string
   source: PowerRankingSource
+  /** Every ballot merged into this edition; present when more than one source was used. */
+  sources?: PowerRankingSource[]
+  /** True when the edition is a mean-rank consensus of multiple published ballots. */
+  consensus?: boolean
   rankings: Record<string, TeamPowerRankingEntry>
 }
 
@@ -62,6 +72,76 @@ export function normalizePowerRankingTeam(abbr: string | undefined | null): stri
  * Historical and verified published editions of NFL Power Rankings.
  */
 export const POWER_RANKINGS_REGISTRY: WeeklyPowerRankingsEdition[] = [
+  {
+    season: 2026,
+    week: 14,
+    verifiedOn: '2026-12-10',
+    consensus: true,
+    source: {
+      publisher: 'CBS Sports / USA TODAY Sports',
+      title: 'NFL power rankings Week 14 consensus (CBS Sports + USA TODAY Sports)',
+      url: 'https://www.cbssports.com/nfl/powerrankings/',
+      publishedDate: '2026-12-09',
+      season: 2026,
+      week: 14,
+      author: 'Consensus of 2 ballots (mean rank)',
+    },
+    sources: [
+      {
+        publisher: 'CBS Sports',
+        title: 'Prisco\'s NFL Week 14 Power Rankings: Steelers changing the narrative, Bears climb to No. 2 - CBS Sports',
+        url: 'https://www.cbssports.com/nfl/powerrankings/',
+        publishedDate: '2026-12-08',
+        season: 2026,
+        week: 14,
+        author: 'Pete Prisco',
+      },
+      {
+        publisher: 'USA TODAY Sports',
+        title: 'Week 14 NFL Power Rankings: 49ers emerge at No. 1 in top 5 shake-up - Yahoo Sports',
+        url: 'https://sports.yahoo.com/nfl/articles/week-14-nfl-power-rankings-213625385.html',
+        publishedDate: '2026-12-09',
+        season: 2026,
+        week: 14,
+        author: 'Joe Smith, Touchdown Wire',
+      },
+    ],
+    rankings: {
+      SF: { rank: 1, previousRank: 1, change: 0, sourceRanks: { 'CBS Sports': 1, 'USA TODAY Sports': 1 } },
+      BUF: { rank: 2, previousRank: 2, change: 0, sourceRanks: { 'CBS Sports': 3, 'USA TODAY Sports': 2 } },
+      CHI: { rank: 3, previousRank: 3, change: 0, sourceRanks: { 'CBS Sports': 2, 'USA TODAY Sports': 3 } },
+      DEN: { rank: 4, previousRank: 6, change: 2, sourceRanks: { 'CBS Sports': 4, 'USA TODAY Sports': 4 } },
+      KC: { rank: 5, previousRank: 9, change: 4, sourceRanks: { 'CBS Sports': 5, 'USA TODAY Sports': 5 } },
+      DET: { rank: 6, previousRank: 10, change: 4, sourceRanks: { 'CBS Sports': 6, 'USA TODAY Sports': 6 } },
+      CIN: { rank: 7, previousRank: 5, change: -2, sourceRanks: { 'CBS Sports': 8, 'USA TODAY Sports': 7 } },
+      MIN: { rank: 8, previousRank: 7, change: -1, sourceRanks: { 'CBS Sports': 7, 'USA TODAY Sports': 8 } },
+      JAX: { rank: 9, previousRank: 4, change: -5, sourceRanks: { 'CBS Sports': 9, 'USA TODAY Sports': 10 } },
+      PIT: { rank: 10, previousRank: 13, change: 3, sourceRanks: { 'CBS Sports': 11, 'USA TODAY Sports': 9 } },
+      SEA: { rank: 11, previousRank: 8, change: -3, sourceRanks: { 'CBS Sports': 10, 'USA TODAY Sports': 12 } },
+      LAR: { rank: 12, previousRank: 11, change: -1, sourceRanks: { 'CBS Sports': 13, 'USA TODAY Sports': 11 } },
+      CLE: { rank: 13, previousRank: 14, change: 1, sourceRanks: { 'CBS Sports': 12, 'USA TODAY Sports': 14 } },
+      NYG: { rank: 14, previousRank: 21, change: 7, sourceRanks: { 'CBS Sports': 15, 'USA TODAY Sports': 13 } },
+      GB: { rank: 15, previousRank: 12, change: -3, sourceRanks: { 'CBS Sports': 14, 'USA TODAY Sports': 16 } },
+      NE: { rank: 16, previousRank: 24, change: 8, sourceRanks: { 'CBS Sports': 16, 'USA TODAY Sports': 15 } },
+      FNE: { rank: 16, previousRank: 24, change: 8, sourceRanks: { 'CBS Sports': 16, 'USA TODAY Sports': 15 }, note: 'Patriots alias' },
+      CAR: { rank: 17, previousRank: 16, change: -1, sourceRanks: { 'CBS Sports': 17, 'USA TODAY Sports': 17 } },
+      HOU: { rank: 18, previousRank: 23, change: 5, sourceRanks: { 'CBS Sports': 18, 'USA TODAY Sports': 20 } },
+      DAL: { rank: 19, previousRank: 22, change: 3, sourceRanks: { 'CBS Sports': 20, 'USA TODAY Sports': 19 } },
+      LV: { rank: 20, previousRank: 17, change: -3, sourceRanks: { 'CBS Sports': 22, 'USA TODAY Sports': 18 } },
+      WSH: { rank: 21, previousRank: 20, change: -1, sourceRanks: { 'CBS Sports': 19, 'USA TODAY Sports': 21 } },
+      PHI: { rank: 22, previousRank: 27, change: 5, sourceRanks: { 'CBS Sports': 24, 'USA TODAY Sports': 22 } },
+      NYJ: { rank: 23, previousRank: 26, change: 3, sourceRanks: { 'CBS Sports': 23, 'USA TODAY Sports': 24 } },
+      TB: { rank: 24, previousRank: 15, change: -9, sourceRanks: { 'CBS Sports': 21, 'USA TODAY Sports': 26 } },
+      BAL: { rank: 25, previousRank: 25, change: 0, sourceRanks: { 'CBS Sports': 26, 'USA TODAY Sports': 23 } },
+      ATL: { rank: 26, previousRank: 18, change: -8, sourceRanks: { 'CBS Sports': 25, 'USA TODAY Sports': 27 } },
+      ARI: { rank: 27, previousRank: 28, change: 1, sourceRanks: { 'CBS Sports': 28, 'USA TODAY Sports': 25 } },
+      NO: { rank: 28, previousRank: 19, change: -9, sourceRanks: { 'CBS Sports': 27, 'USA TODAY Sports': 28 } },
+      IND: { rank: 29, previousRank: 31, change: 2, sourceRanks: { 'CBS Sports': 30, 'USA TODAY Sports': 29 } },
+      TEN: { rank: 30, previousRank: 30, change: 0, sourceRanks: { 'CBS Sports': 29, 'USA TODAY Sports': 30 } },
+      MIA: { rank: 31, previousRank: 32, change: 1, sourceRanks: { 'CBS Sports': 31, 'USA TODAY Sports': 31 } },
+      LAC: { rank: 32, previousRank: 29, change: -3, sourceRanks: { 'CBS Sports': 32, 'USA TODAY Sports': 32 } },
+    },
+  },
   {
     season: 2026,
     week: 11,
@@ -287,6 +367,7 @@ export function getTeamPowerRankDetail(
   previousRank?: number
   change: number
   note?: string
+  sourceRanks?: Record<string, number>
   source: PowerRankingSource
 } {
   const clean = normalizePowerRankingTeam(abbr)
@@ -306,6 +387,7 @@ export function getTeamPowerRankDetail(
     previousRank,
     change,
     note: entry?.note,
+    sourceRanks: entry?.sourceRanks,
     source: edition.source,
   }
 }

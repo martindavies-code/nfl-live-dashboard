@@ -184,8 +184,17 @@ export const HeroMatchup: React.FC<HeroMatchupProps> = memo(({
   const latestEdition = useMemo(() => getLatestPowerRankingsEdition(), [])
   // Visible edition provenance: touch users cannot hover, and the registry's latest
   // edition can lag the current week, so the source and week sit beside the ranks.
-  const rankEditionLabel = `${latestEdition.source.publisher.split(' / ')[0]} Wk ${latestEdition.week}`
+  const rankEditionLabel = latestEdition.consensus
+    ? `Consensus Wk ${latestEdition.week}`
+    : `${latestEdition.source.publisher.split(' / ')[0]} Wk ${latestEdition.week}`
   const rankEditionTitle = `${latestEdition.source.publisher} power rankings, Week ${latestEdition.week} edition, verified ${latestEdition.verifiedOn}`
+  // Per-ballot breakdown for consensus editions, e.g. "CBS Sports #2, USA TODAY #4".
+  const sourceRanksSuffix = (detail: { sourceRanks?: Record<string, number> }) =>
+    detail.sourceRanks
+      ? ` (${Object.entries(detail.sourceRanks)
+          .map(([pub, r]) => `${pub} #${r}`)
+          .join(', ')})`
+      : ''
   const matchupTier = useMemo(() => getMatchupTierInfo(awayRank, homeRank), [awayRank, homeRank])
 
   const downAndDistance = useMemo(() => {
@@ -483,7 +492,7 @@ export const HeroMatchup: React.FC<HeroMatchupProps> = memo(({
                   <div className="flex items-center gap-2 flex-wrap">
                     <span
                       className={`font-mono text-xs font-bold px-1.5 py-0.5 rounded border tabular-nums shrink-0 ${awayRankStyle.pillClass}`}
-                      title={`Power rank #${awayRank} of 32: ${latestEdition.source.publisher}, Week ${latestEdition.week} edition, verified ${latestEdition.verifiedOn}`}
+                      title={`Power rank #${awayRank} of 32${sourceRanksSuffix(awayRankDetail)}: ${latestEdition.source.publisher}, Week ${latestEdition.week} edition, verified ${latestEdition.verifiedOn}`}
                       aria-label={`Power Rank #${awayRank}`}
                     >
                       #{awayRank}
@@ -591,7 +600,7 @@ export const HeroMatchup: React.FC<HeroMatchupProps> = memo(({
                   <div className="flex items-center gap-2 flex-wrap">
                     <span
                       className={`font-mono text-xs font-bold px-1.5 py-0.5 rounded border tabular-nums shrink-0 ${homeRankStyle.pillClass}`}
-                      title={`Power rank #${homeRank} of 32: ${latestEdition.source.publisher}, Week ${latestEdition.week} edition, verified ${latestEdition.verifiedOn}`}
+                      title={`Power rank #${homeRank} of 32${sourceRanksSuffix(homeRankDetail)}: ${latestEdition.source.publisher}, Week ${latestEdition.week} edition, verified ${latestEdition.verifiedOn}`}
                       aria-label={`Power Rank #${homeRank}`}
                     >
                       #{homeRank}

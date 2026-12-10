@@ -1,3 +1,31 @@
+# HANDOVER - 2026-12-10 Power rankings automation + multi-source consensus
+
+Branch `feat/power-rankings-automation`, merged to main by Instinct after Martin reported the dashboard still showing Week 11 power rankings (WhatsApp voice note, 10 Dec 2026 ~00:19).
+
+## Root cause
+
+Power rankings could never update on their own: `scripts/update-power-rankings.mjs` was a stub that parsed articles but never wrote to the registry, no workflow ran it, and its discovery only matched an old Yahoo URL pattern (`sports.yahoo.com/articles/`) that Yahoo no longer uses (now `/nfl/articles/`). Weeks 12-14 were missed.
+
+## What changed
+
+- `scripts/update-power-rankings.mjs` rewritten: it now actually ingests. Sources: the CBS Sports stable rankings page (https://www.cbssports.com/nfl/powerrankings/, server-rendered table, aliases JAC/WAS normalised) and the USA TODAY Sports ballot via Yahoo Sports syndication (Bing News RSS discovery, fixed URL pattern). Every ballot is validated (all 32 teams, ranks a clean 1-32 permutation, week label). Weeks with 2+ valid ballots are merged into a mean-rank consensus with per-source ranks recorded per team (`sourceRanks`). Movement (previousRank/change) is computed against the registry's previous edition. Manual `--url` overrides auto-detect the parser. Numbered-list parser hardened against ad glue and sentence-boundary breakage found in live Yahoo pages.
+- `.github/workflows/weekly-power-rankings.yml` (new): runs the updater Tue-Sat 13:23 and 19:23 UTC (GitHub cron delay tolerant), commits registry changes, triggers deploy, and maintains a single persistent "Power rankings stale" issue when the registry falls behind the live ESPN week (Wed onwards, to skip normal Tuesday publishing lag). `workflow_dispatch` takes `week` and `url` inputs.
+- Registry: Week 14 edition ingested as a CBS Sports / USA TODAY Sports consensus (both ballots published 8-9 Dec 2026; ESPN confirms the live slate is Week 14). Top 5: SF 1, BUF 2, CHI 3, DEN 4, KC 5. NYG 14 (up 7 from the Week 11 edition).
+- Types: `WeeklyPowerRankingsEdition.sources` / `.consensus`, `TeamPowerRankingEntry.sourceRanks`; `getTeamPowerRankDetail` returns `sourceRanks`.
+- UI: rank pills say "Consensus Wk 14" for consensus editions; the rank tooltip now includes each source's ballot ("CBS Sports #2, USA TODAY Sports #4"); Data Sources modal explains the consensus and the automatic weekly refresh.
+- Tests: week/publisher assertions that were hardcoded to Week 11 are now derived from the registry, so weekly data updates no longer break the suite; new `scripts/update-power-rankings.test.mjs` covers both parsers (including the observed markup breakage), ballot validation, consensus tie-breaks, serialization round-trip and registry insertion.
+
+## Checks
+
+- `npm test` 277/277, `npm run lint` clean, `npm run build` clean, `npm run test:matchup` 32/32 rendered checks; pre-game mobile screenshot inspected: "#24 v-9 Consensus Wk 14" (TB) and "#6 ^+4 Consensus Wk 14" (DET) pills match the ingested edition.
+- Updater verified end-to-end locally against live sources (dry-run then real ingestion; second run correctly reports up-to-date).
+
+## Limits
+
+- Movement arrows for Week 14 compare against Week 11 (Weeks 12-13 were never ingested), so big swings reflect three weeks, not one. The tooltip wording ("previous edition") stays accurate.
+- ESPN, NFL.com and FOX Sports were evaluated as extra sources and rejected: ESPN blocks datacenter fetches (HTTP 202/empty), NFL.com renders rankings client-side only, and the FOX URL redirects to a generic hub. usatoday.com itself 402s direct fetches, so the USA TODAY ballot comes via its Yahoo syndication.
+- A week where only one source validates is ingested as that single ballot, labelled with its publisher (no `consensus` flag) - same semantics as the pre-existing single-source editions.
+
 # HANDOVER - 2026-12-02 Week 13 announcer crews + audit fix
 
 Pushed straight to `main` (d8a9336) by Instinct after the 01:43 UTC scheduled audit failed: every Week 13 game was MISSING from the registry and KC@LAR kicked off within the 72h loud-failure window. Issue #14 ("Announcer crews missing") opened by the workflow, then auto-closed by the green re-run.

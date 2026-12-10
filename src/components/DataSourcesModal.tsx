@@ -204,7 +204,7 @@ export const DataSourcesModal: React.FC<DataSourcesModalProps> = ({
                   </span>
                 </div>
                 <p className="text-xs text-slate-300 mt-2 leading-relaxed">
-                  Team power rankings and marquee matchup tiers are ingested directly from weekly published consensus sports journalism ballots (<strong>{latestEdition.source.publisher}</strong>), not synthesized from raw win/loss records alone.
+                  Team power rankings and marquee matchup tiers come from weekly published expert ballots (<strong>{latestEdition.source.publisher}</strong>), not synthesized from raw win/loss records alone.{latestEdition.consensus && latestEdition.sources ? ` This edition merges ${latestEdition.sources.length} ballots into a mean-rank consensus; hover a rank pill for each source's number.` : ''} A scheduled workflow refreshes the rankings automatically every week.
                 </p>
                 <div className="mt-2.5 flex items-center justify-between text-xs pt-2 border-t border-indigo-900/40">
                   <span className="text-slate-400 truncate max-w-[320px]">{latestEdition.source.title}</span>
