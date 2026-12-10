@@ -65,9 +65,12 @@ export function getEventKickoffMs(ev: NFLEvent): number {
  * 2. If there are other games currently in progress:
  *    Default to the best live matchup by power ranking (two highest ranked live teams).
  * 3. If there are NO current games in progress:
- *    Default to the best upcoming matchup by power ranking (lowest combined
- *    rank of the two teams), so a fresh week spotlights its premier game even
- *    when a lesser matchup kicks off earlier. Ties break to the earliest kickoff.
+ *    Look at the next kickoff slot. A standalone game next (e.g. a Thursday or
+ *    Monday night game) is always spotlighted. When the next slot is a block of
+ *    simultaneous games (the Sunday afternoon slates), spotlight the best matchup
+ *    in that block by power ranking (lowest combined rank); earliest kickoff
+ *    breaks ties. Games starting within an hour of the slot's first kickoff count
+ *    as the same block (the late window straggles by ~20 minutes).
  * 4. If all games in the slate have completed:
  *    Default to the best matchup by power ranking.
  */
@@ -127,15 +130,23 @@ export function getBestMatchupByPowerRanking(events: NFLEvent[]): NFLEvent | nul
     return sorted[0]
   }
 
-  // 4. If no current games are in progress, spotlight the best upcoming matchup
-  // by power ranking (lowest combined rank); the earliest kickoff breaks ties.
+  // 4. No games in progress: a standalone next game is spotlighted as-is; a
+  // simultaneous block spotlights its best matchup by power ranking.
   if (preGames.length > 0) {
-    const sorted = [...preGames].sort((a, b) => {
+    const earliestKickoff = Math.min(...preGames.map(getEventKickoffMs))
+    const nextBlock = Number.isFinite(earliestKickoff)
+      ? preGames.filter((ev) => {
+          const time = getEventKickoffMs(ev)
+          return time - earliestKickoff <= 60 * 60 * 1000
+        })
+      : [...preGames]
+    if (nextBlock.length === 1) return nextBlock[0]
+    nextBlock.sort((a, b) => {
       const scoreDiff = getMatchupPowerScore(a) - getMatchupPowerScore(b)
       if (scoreDiff !== 0) return scoreDiff
       return getEventKickoffMs(a) - getEventKickoffMs(b)
     })
-    return sorted[0]
+    return nextBlock[0]
   }
 
   // 5. If all games in the slate have completed, spotlight the best matchup by power ranking
