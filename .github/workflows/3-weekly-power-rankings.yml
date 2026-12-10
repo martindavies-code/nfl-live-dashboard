@@ -1,0 +1,146 @@
+name: Weekly NFL Power Rankings
+
+on:
+  schedule:
+    # Power rankings ballots publish Tuesday/Wednesday US time. Run Tue-Sat at 13:00 UTC
+    # (08:00 ET) and 19:00 UTC (14:00 ET) so even multi-hour GitHub Actions cron delays
+    # still catch new ballots the day they land, with redundancy across the week.
+    - cron: '23 13 * * 2-6'
+    - cron: '23 19 * * 2-6'
+  workflow_dispatch:
+    inputs:
+      week:
+        description: 'NFL week to target (defaults to the live ESPN week)'
+        required: false
+        default: ''
+        type: string
+      url:
+        description: 'Optional rankings article URL(s) to ingest (space or comma separated)'
+        required: false
+        default: ''
+        type: string
+  push:
+    paths:
+      - 'src/data/powerRankingsRegistry.ts'
+      - 'scripts/update-power-rankings.mjs'
+      - '.github/workflows/weekly-power-rankings.yml'
+
+permissions:
+  contents: write
+  actions: write
+  issues: write
+
+jobs:
+  update-power-rankings:
+    if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run power rankings ingestion
+        env:
+          INPUT_WEEK: ${{ github.event.inputs.week || '' }}
+          INPUT_URL: ${{ github.event.inputs.url || '' }}
+        run: |
+          ARGS=(--report-file /tmp/power-rankings-report.json)
+          if [ -n "$INPUT_WEEK" ]; then
+            ARGS+=(--week "$INPUT_WEEK")
+          fi
+          if [ -n "$INPUT_URL" ]; then
+            for u in ${INPUT_URL//,/ }; do
+              [ -n "$u" ] && ARGS+=(--url "$u")
+            done
+          fi
+          npm run update:power-rankings -- "${ARGS[@]}"
+
+      - name: Commit and push registry updates
+        id: commit
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- src/data/powerRankingsRegistry.ts; then
+            echo "No registry changes to commit."
+            echo "committed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/powerRankingsRegistry.ts
+          git commit -m "chore: auto-update NFL power rankings registry"
+          git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git" HEAD:${{ github.ref_name }}
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Trigger GitHub Pages deployment for updated registry
+        if: steps.commit.outputs.committed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --ref ${{ github.ref_name }}
+
+      - name: Track staleness in a persistent issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          ISSUE_TITLE="Power rankings stale"
+          ISSUE_JSON=$(gh issue list --state all --search "\"$ISSUE_TITLE\" in:title" --json number,title,state --limit 20)
+          OPEN_NUM=$(echo "$ISSUE_JSON" | jq -r ".[] | select(.title == \"$ISSUE_TITLE\" and .state == \"OPEN\") | .number" | head -n 1)
+          ANY_NUM=$(echo "$ISSUE_JSON" | jq -r ".[] | select(.title == \"$ISSUE_TITLE\") | .number" | head -n 1)
+
+          # Staleness is only worth an issue from Wednesday (UTC) onwards: most ballots
+          # publish Tuesday US time, so a Tuesday miss is normal publishing lag.
+          DOW=$(date -u +%u)
+
+          node -e '
+            const fs = require("node:fs");
+            const report = fs.existsSync("/tmp/power-rankings-report.json")
+              ? JSON.parse(fs.readFileSync("/tmp/power-rankings-report.json", "utf8"))
+              : { status: "error", attempts: [] };
+            const stale = report.status === "no-new-ballots" && report.targetWeek > report.registryWeek;
+            fs.writeFileSync("/tmp/pr-stale", stale ? "yes" : "no");
+            const lines = [];
+            lines.push(
+              "The automated power rankings updater cannot find a valid newer ballot, so the registry " +
+                `(still on Week ${report.registryWeek}) is behind the live NFL week (${report.targetWeek}).`,
+              "",
+              "The dashboard keeps showing the latest ingested edition, labelled with its week. " +
+                "This resolves itself once a source publishes a parseable ballot.",
+              "",
+              "Workflow run: " + process.env.RUN_URL,
+              ""
+            );
+            if ((report.attempts || []).length) {
+              lines.push("### Latest source attempts");
+              for (const a of report.attempts) {
+                lines.push(`- ${a.ok ? "✅" : "⚠️"} ${a.source}: ${a.ok ? "Week " + a.week + " ballot OK" : a.reason} (${a.url})`);
+              }
+              lines.push("");
+            }
+            lines.push(
+              "Manual fallback: run the `Weekly NFL Power Rankings` workflow with the `url` input set to a " +
+                "published rankings article, or hand-edit `src/data/powerRankingsRegistry.ts`."
+            );
+            fs.writeFileSync("/tmp/pr-issue-body.md", lines.join("\n"));
+          '
+
+          if [ "$(cat /tmp/pr-stale)" = "yes" ] && [ "$DOW" -ge 3 ]; then
+            if [ -n "$OPEN_NUM" ]; then
+              gh issue edit "$OPEN_NUM" --body-file /tmp/pr-issue-body.md
+            elif [ -n "$ANY_NUM" ]; then
+              gh issue reopen "$ANY_NUM"
+              gh issue edit "$ANY_NUM" --body-file /tmp/pr-issue-body.md
+            else
+              gh issue create --title "$ISSUE_TITLE" --body-file /tmp/pr-issue-body.md
+            fi
+          elif [ "$(cat /tmp/pr-stale)" = "no" ] && [ -n "$OPEN_NUM" ]; then
+            gh issue close "$OPEN_NUM" --comment "✅ Power rankings registry is current again."
+          fi
