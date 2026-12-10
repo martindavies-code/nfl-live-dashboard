@@ -185,7 +185,7 @@ export const HeroMatchup: React.FC<HeroMatchupProps> = memo(({
   // Visible edition provenance: touch users cannot hover, and the registry's latest
   // edition can lag the current week, so the source and week sit beside the ranks.
   const rankEditionLabel = latestEdition.consensus
-    ? `Consensus Wk ${latestEdition.week}`
+    ? `Wk ${latestEdition.week}`
     : `${latestEdition.source.publisher.split(' / ')[0]} Wk ${latestEdition.week}`
   const rankEditionTitle = `${latestEdition.source.publisher} power rankings, Week ${latestEdition.week} edition, verified ${latestEdition.verifiedOn}`
   // Per-ballot breakdown for consensus editions, e.g. "CBS Sports #2, USA TODAY #4".

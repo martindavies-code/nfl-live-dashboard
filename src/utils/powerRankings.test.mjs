@@ -155,14 +155,14 @@ test('Power Rankings: Pre-game week spotlights best matchup by power ranking whe
   assert.equal(spotlight?.id, 'buf-sf', 'Best matchup by power ranking in pregame week must be spotlighted')
 })
 
-test('Power Rankings: When no games are in progress, default to the next game to take place', () => {
-  // Monday Night Game (earliest upcoming game)
+test('Power Rankings: With no games in progress, spotlight the best upcoming matchup by power ranking', () => {
+  // Monday Night Game (earliest upcoming game, but the weaker matchup)
   const mondayGame = mockGame('DAL', 'GB', {
     state: 'pre',
     id: 'dal-gb',
     date: '2026-10-19T00:20:00Z',
   }) // DAL (22) vs GB (12) = 34.22
-  // Tuesday Night Game (later, but higher power ranked teams)
+  // Tuesday Night Game (later kickoff, but the premier matchup)
   const tuesdayGame = mockGame('BUF', 'SF', {
     state: 'pre',
     id: 'buf-sf',
@@ -170,7 +170,24 @@ test('Power Rankings: When no games are in progress, default to the next game to
   }) // BUF (2) vs SF (1) = 3.02
 
   const spotlight = getBestMatchupByPowerRanking([tuesdayGame, mondayGame])
-  assert.equal(spotlight?.id, 'dal-gb', 'Must spotlight Monday game because it is the next game to take place')
+  assert.equal(spotlight?.id, 'buf-sf', 'Must spotlight the best upcoming matchup, not the earliest kickoff')
+})
+
+test('Power Rankings: Equal upcoming matchup scores break to the earliest kickoff', () => {
+  // Same two teams swapped home/away produce an identical power score
+  const laterGame = mockGame('DAL', 'GB', {
+    state: 'pre',
+    id: 'dal-gb-late',
+    date: '2026-10-20T00:15:00Z',
+  })
+  const earlierGame = mockGame('GB', 'DAL', {
+    state: 'pre',
+    id: 'gb-dal-early',
+    date: '2026-10-19T00:20:00Z',
+  })
+
+  const spotlight = getBestMatchupByPowerRanking([laterGame, earlierGame])
+  assert.equal(spotlight?.id, 'gb-dal-early', 'Equal matchup scores must spotlight the earliest kickoff')
 })
 
 test('Power Rankings: If multiple games are scheduled at the same time next, spotlight highest ranked teams', () => {
