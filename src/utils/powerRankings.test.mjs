@@ -155,35 +155,61 @@ test('Power Rankings: Pre-game week spotlights best matchup by power ranking whe
   assert.equal(spotlight?.id, 'buf-sf', 'Best matchup by power ranking in pregame week must be spotlighted')
 })
 
-test('Power Rankings: With no games in progress, spotlight the best upcoming matchup by power ranking', () => {
-  // Monday Night Game (earliest upcoming game, but the weaker matchup)
-  const mondayGame = mockGame('DAL', 'GB', {
+test('Power Rankings: A standalone next game is spotlighted even when a later matchup is better', () => {
+  // Thursday Night Game (the only game in the next kickoff slot)
+  const thursdayGame = mockGame('DAL', 'GB', {
     state: 'pre',
     id: 'dal-gb',
     date: '2026-10-19T00:20:00Z',
   }) // DAL (22) vs GB (12) = 34.22
-  // Tuesday Night Game (later kickoff, but the premier matchup)
-  const tuesdayGame = mockGame('BUF', 'SF', {
+  // Sunday Game (later slot, but the premier matchup)
+  const sundayGame = mockGame('BUF', 'SF', {
     state: 'pre',
     id: 'buf-sf',
     date: '2026-10-20T00:15:00Z',
   }) // BUF (2) vs SF (1) = 3.02
 
-  const spotlight = getBestMatchupByPowerRanking([tuesdayGame, mondayGame])
-  assert.equal(spotlight?.id, 'buf-sf', 'Must spotlight the best upcoming matchup, not the earliest kickoff')
+  const spotlight = getBestMatchupByPowerRanking([sundayGame, thursdayGame])
+  assert.equal(spotlight?.id, 'dal-gb', 'A standalone next game must be spotlighted ahead of a better later matchup')
 })
 
-test('Power Rankings: Equal upcoming matchup scores break to the earliest kickoff', () => {
+test('Power Rankings: A block of simultaneous games spotlights its best matchup only', () => {
+  // Next slot: a single weak game
+  const earlyGame = mockGame('TEN', 'IND', {
+    state: 'pre',
+    id: 'ten-ind-early',
+    date: '2026-10-18T17:00:00Z',
+  }) // 30 + 31 = 61
+  // Later slot: two games 20 minutes apart, counting as one block (the late window)
+  const lateBest = mockGame('BUF', 'SF', {
+    state: 'pre',
+    id: 'buf-sf-late',
+    date: '2026-10-18T20:05:00Z',
+  }) // 2 + 1 = 3
+  const lateMid = mockGame('DET', 'KC', {
+    state: 'pre',
+    id: 'det-kc-late',
+    date: '2026-10-18T20:25:00Z',
+  }) // 10 + 9 = 19
+
+  const withEarly = getBestMatchupByPowerRanking([lateBest, lateMid, earlyGame])
+  assert.equal(withEarly?.id, 'ten-ind-early', 'The next slot is spotlighted even when later blocks hold better matchups')
+
+  const withoutEarly = getBestMatchupByPowerRanking([lateBest, lateMid])
+  assert.equal(withoutEarly?.id, 'buf-sf-late', 'Within a block spanning staggered starts, the best matchup must be spotlighted')
+})
+
+test('Power Rankings: Equal matchup scores within a block break to the earliest kickoff', () => {
   // Same two teams swapped home/away produce an identical power score
   const laterGame = mockGame('DAL', 'GB', {
     state: 'pre',
     id: 'dal-gb-late',
-    date: '2026-10-20T00:15:00Z',
+    date: '2026-10-18T17:20:00Z',
   })
   const earlierGame = mockGame('GB', 'DAL', {
     state: 'pre',
     id: 'gb-dal-early',
-    date: '2026-10-19T00:20:00Z',
+    date: '2026-10-18T17:00:00Z',
   })
 
   const spotlight = getBestMatchupByPowerRanking([laterGame, earlierGame])

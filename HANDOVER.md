@@ -21,6 +21,10 @@ Martin: the word "Consensus" made the rank pill look odd. The pill beside the ra
 
 - `npm test` 278/278, `npm run lint` clean, `npm run build` clean, `npm run test:matchup` 32/32; pre-game mobile screenshot inspected: pills "#24 v-1 Wk 14" (TB) and "#6 ^+2 Wk 14" (DET) match the new Week 13 baseline and the shortened label.
 
+## Follow-up (same day, ~00:56): spotlight rule refined per Martin
+
+Martin refined the pre-game spotlight: a standalone next game (TNF/MNF) is always spotlighted; when the next slot is a block of simultaneous games (the Sunday afternoon slates), spotlight the best matchup of that block only. Implemented in `getBestMatchupByPowerRanking` rule 4: games starting within 60 minutes of the next kickoff count as one block (the late window staggers ~20 minutes, which the old 15-minute window would have split); a one-game block wins as-is, otherwise best combined power rank with earliest-kickoff tiebreak. Tests cover standalone-next, best-of-block across staggered starts, later-block exclusion, and the equal-score tiebreak (279/279).
+
 # HANDOVER - 2026-12-10 Power rankings automation + multi-source consensus
 
 Branch `feat/power-rankings-automation`, merged to main by Instinct after Martin reported the dashboard still showing Week 11 power rankings (WhatsApp voice note, 10 Dec 2026 ~00:19).
