@@ -20,6 +20,10 @@ Power rankings could never update on their own: `scripts/update-power-rankings.m
 - `npm test` 277/277, `npm run lint` clean, `npm run build` clean, `npm run test:matchup` 32/32 rendered checks; pre-game mobile screenshot inspected: "#24 v-9 Consensus Wk 14" (TB) and "#6 ^+4 Consensus Wk 14" (DET) pills match the ingested edition.
 - Updater verified end-to-end locally against live sources (dry-run then real ingestion; second run correctly reports up-to-date).
 
+## Provenance note
+
+The fine-grained NFL repo token has contents but not `workflow` scope, so `.github/workflows/weekly-power-rankings.yml` was added via Martin's signed-in GitHub web session (upload + rename commits on main, authored as his account) after the branch merge. If the token is ever re-scoped with `workflow` write, future workflow file changes can go through git again.
+
 ## Limits
 
 - Movement arrows for Week 14 compare against Week 11 (Weeks 12-13 were never ingested), so big swings reflect three weeks, not one. The tooltip wording ("previous edition") stays accurate.
