@@ -1,3 +1,26 @@
+# HANDOVER - 2026-12-10 (b) Week 13 backfill, pre-game spotlight rule, edition label
+
+Branch `feat/power-rankings-week13-and-spotlight`, merged to main by Instinct after three follow-up WhatsApp asks from Martin (10 Dec 2026 ~00:42-00:48).
+
+## Week 13 backfill (movement arrows)
+
+Martin wanted movement arrows measured from Week 13, not Week 11 (Weeks 12-13 were never ingested). Both Week 13 ballots were sourced and ingested as a consensus edition, and Week 14's movement fields now compare against it:
+- CBS Sports (Prisco, published 1 Dec): the stable page only shows the current week, so the ballot came from the Wayback Machine capture of https://www.cbssports.com/nfl/powerrankings/ at 2026-12-04 09:23 UTC (registry source URL points there).
+- USA TODAY Sports (Joe Smith, Touchdown Wire, published 3 Dec): usatoday.com 402s and no Yahoo syndication exists for that week, so the ballot came from the MSN syndication (https://www.msn.com/en-us/news/other/week-13-nfl-power-rankings-a-clearer-picture-continues-to-emerge/ar-AA2iOxhB).
+Week 13 consensus top 5: BUF 1, SF 2, CHI 3, CIN 4, DEN 5; NYG 11. Week 14 movement is now true week-over-week (NYG 14, down 3). The Week 13 edition's own movement compares to Week 11 (Week 12 was never published to the registry; it could be backfilled the same way if wanted). Generated with a one-off script reusing the updater's exported parsers/consensus/serializers, so formats match the automation exactly.
+
+## Pre-game spotlight rule
+
+Old rule: with no games live, the hero spotlighted the next game to take place (earliest kickoff); power ranking only broke ties within a 15-minute window. New rule (Martin's suggestion): spotlight the best upcoming matchup by combined power rank (lowest sum, the existing getMatchupPowerScore metric), earliest kickoff breaking ties. Live-game and NYG priorities are unchanged. `src/utils/powerRankings.ts` rule 4; tests updated (best matchup beats earlier kickoff; equal scores break to earliest kickoff).
+
+## Edition label
+
+Martin: the word "Consensus" made the rank pill look odd. The pill beside the rank arrow now reads "Wk 14" (single-source editions still show the publisher). Full provenance remains in the tooltip and the Data Sources modal.
+
+## Checks
+
+- `npm test` 278/278, `npm run lint` clean, `npm run build` clean, `npm run test:matchup` 32/32; pre-game mobile screenshot inspected: pills "#24 v-1 Wk 14" (TB) and "#6 ^+2 Wk 14" (DET) match the new Week 13 baseline and the shortened label.
+
 # HANDOVER - 2026-12-10 Power rankings automation + multi-source consensus
 
 Branch `feat/power-rankings-automation`, merged to main by Instinct after Martin reported the dashboard still showing Week 11 power rankings (WhatsApp voice note, 10 Dec 2026 ~00:19).
