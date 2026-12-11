@@ -927,8 +927,8 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
     kickoffUtc: '2026-11-29T18:00Z',
   },
   '2026_REG_12_BAL_HOU': {
-    videoId: '2UOGxHxrq1w',
-    title: 'Baltimore Ravens vs. Houston Texans Game Highlights | NFL 2026 Season Week 12',
+    videoId: 'JbQ4MwDdxSU',
+    title: 'Texans vs. Ravens | NFL Week 12 Game Highlights',
     kickoffUtc: '2026-11-29T18:00Z',
   },
   '2026_REG_12_NE_LAC': {
@@ -1029,6 +1029,15 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
     videoId: 'Oic-NnPrJcU',
     title: 'Dallas Cowboys vs Seattle Seahawks Game Highlights | 2026 NFL Season Week 13',
     kickoffUtc: '2026-12-08T01:15Z',
+  },
+
+  // =========================================================================
+  // 2026 Regular Season - Week 14 (1 Official NFL Highlights)
+  // =========================================================================
+  '2026_REG_14_MIN_NE': {
+    videoId: '79_H9Smw_rM',
+    title: 'Minnesota Vikings vs New England Patriots Game Highlights | 2026 NFL Season Week 14',
+    kickoffUtc: '2026-12-11T01:15Z',
   },
 
 }
