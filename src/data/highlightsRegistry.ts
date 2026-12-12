@@ -927,8 +927,8 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
     kickoffUtc: '2026-11-29T18:00Z',
   },
   '2026_REG_12_BAL_HOU': {
-    videoId: 'JbQ4MwDdxSU',
-    title: 'Texans vs. Ravens | NFL Week 12 Game Highlights',
+    videoId: '2UOGxHxrq1w',
+    title: 'Baltimore Ravens vs. Houston Texans Game Highlights | NFL 2026 Season Week 12',
     kickoffUtc: '2026-11-29T18:00Z',
   },
   '2026_REG_12_NE_LAC': {
