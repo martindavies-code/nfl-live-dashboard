@@ -1032,12 +1032,72 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
   },
 
   // =========================================================================
-  // 2026 Regular Season - Week 14 (1 Official NFL Highlights)
+  // 2026 Regular Season - Week 14 (13 Official NFL Highlights)
   // =========================================================================
   '2026_REG_14_MIN_NE': {
     videoId: '79_H9Smw_rM',
     title: 'Minnesota Vikings vs New England Patriots Game Highlights | 2026 NFL Season Week 14',
     kickoffUtc: '2026-12-11T01:15Z',
+  },
+  '2026_REG_14_KC_CIN': {
+    videoId: 'iV5xpvlL5TA',
+    title: 'Kansas City Chiefs vs Cincinnati Bengals Game Highlights | 2026 NFL Season Week 14',
+    kickoffUtc: '2026-12-13T18:00Z',
+  },
+  '2026_REG_14_TEN_DET': {
+    videoId: 'RgB7X4e9k64',
+    title: 'Tennessee Titans vs. Detroit Lions Game Highlights | NFL 2026 Season Week 14',
+    kickoffUtc: '2026-12-13T18:00Z',
+  },
+  '2026_REG_14_ATL_CLE': {
+    videoId: 'cQYWD4QweFY',
+    title: 'Atlanta Falcons vs. Cleveland Browns Game Highlights | 2026 NFL Season Week 14',
+    kickoffUtc: '2026-12-13T18:00Z',
+  },
+  '2026_REG_14_CHI_MIA': {
+    videoId: 'zYtbvkhUhps',
+    title: 'Chicago Bears vs. Miami Dolphins Game Highlights | 2026 NFL Season Week 14',
+    kickoffUtc: '2026-12-13T18:00Z',
+  },
+  '2026_REG_14_DEN_NYJ': {
+    videoId: 'jQQeI2wZGxA',
+    title: 'Denver Broncos vs New York Jets Game Highlights | 2026 NFL Season Week 14',
+    kickoffUtc: '2026-12-13T18:00Z',
+  },
+  '2026_REG_14_IND_PHI': {
+    videoId: 'G7zDEdu1aeo',
+    title: 'Indianapolis Colts vs Philadephia Eagles Game Highlights | 2026 NFL Season Week 14',
+    kickoffUtc: '2026-12-13T18:00Z',
+  },
+  '2026_REG_14_NO_CAR': {
+    videoId: 'VaFE-c6bhEA',
+    title: 'New Orleans Saints vs. Carolina Panthers Game Highlights | NFL 2026 Season Week 14',
+    kickoffUtc: '2026-12-13T18:00Z',
+  },
+  '2026_REG_14_HOU_WSH': {
+    videoId: 'VXcRodg7YOE',
+    title: 'Houston Texans vs Washington Commanders Game Highlights | 2026 NFL Season Week 14',
+    kickoffUtc: '2026-12-13T18:00Z',
+  },
+  '2026_REG_14_TB_BAL': {
+    videoId: 'AMUhLubvI1o',
+    title: 'Tampa Bay Buccaneers vs. Baltimore Ravens Game Highlights | NFL 2026 Season Week 14',
+    kickoffUtc: '2026-12-13T18:00Z',
+  },
+  '2026_REG_14_LAC_LV': {
+    videoId: 'nE0Zjrwqof4',
+    title: 'Los Angeles Chargers vs Las Vegas Raiders Game Highlights | 2026 NFL Season Week 14',
+    kickoffUtc: '2026-12-13T21:05Z',
+  },
+  '2026_REG_14_LAR_SF': {
+    videoId: 'zxG1F_ojnfU',
+    title: 'Los Angeles Rams vs. San Francisco 49ers Game Highlights | NFL 2026 Season Week 14',
+    kickoffUtc: '2026-12-13T21:25Z',
+  },
+  '2026_REG_14_NYG_SEA': {
+    videoId: 'KFD5SqnV2Aw',
+    title: 'New York Giants vs Seattle Seahawks Game Highlights | 2026 NFL Season Week 14',
+    kickoffUtc: '2026-12-13T21:25Z',
   },
 
 }
