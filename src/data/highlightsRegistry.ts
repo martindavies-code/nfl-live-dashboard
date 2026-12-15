@@ -1032,7 +1032,7 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
   },
 
   // =========================================================================
-  // 2026 Regular Season - Week 14 (13 Official NFL Highlights)
+  // 2026 Regular Season - Week 14 (15 Official NFL Highlights)
   // =========================================================================
   '2026_REG_14_MIN_NE': {
     videoId: '79_H9Smw_rM',
@@ -1098,6 +1098,16 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
     videoId: 'KFD5SqnV2Aw',
     title: 'New York Giants vs Seattle Seahawks Game Highlights | 2026 NFL Season Week 14',
     kickoffUtc: '2026-12-13T21:25Z',
+  },
+  '2026_REG_14_BUF_GB': {
+    videoId: 'sQO1lJJYIYc',
+    title: 'Buffalo Bills vs Green Bay Packers Game Highlights | 2026 NFL Season Week 14',
+    kickoffUtc: '2026-12-14T01:20Z',
+  },
+  '2026_REG_14_PIT_JAX': {
+    videoId: '6G8pZ_RmFJI',
+    title: 'Pittsburgh Steelers vs Jacksonville Jaguars Game Highlights | 2026 NFL Season Week 14',
+    kickoffUtc: '2026-12-15T01:15Z',
   },
 
 }
