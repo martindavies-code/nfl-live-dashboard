@@ -1110,6 +1110,15 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
     kickoffUtc: '2026-12-15T01:15Z',
   },
 
+  // =========================================================================
+  // 2026 Regular Season - Week 15 (1 Official NFL Highlights)
+  // =========================================================================
+  '2026_REG_15_SF_LAC': {
+    videoId: 'I7XjR4jjWFE',
+    title: 'San Francisco 49ers vs Los Angeles Chargers Highlights | 2026 NFL Season Week 15',
+    kickoffUtc: '2026-12-18T01:15Z',
+  },
+
 }
 
 /**
