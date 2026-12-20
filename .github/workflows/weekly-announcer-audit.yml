@@ -2,11 +2,11 @@ name: Weekly NFL Announcer Audit
 
 on:
   schedule:
-    # Run Mon-Sat at 06:00 UTC (01:00 ET) and a second pass 6 hours later at 12:00 UTC (07:00 ET).
-    # Two daily passes ensure even a 6-8 hour GitHub Actions cron delay runs ahead of Wed/Thu/Fri/Sat
-    # holiday kickoffs and captures same-day network announcements.
-    - cron: '0 6 * * 1-6'
-    - cron: '0 12 * * 1-6'
+    # Run daily at 06:00 UTC (01:00 ET) and 12:00 UTC (07:00 ET), plus Sunday 16:00 UTC (11:00 ET)
+    # ahead of the early slate to catch late substitutions (e.g. illness/flexing).
+    - cron: '0 6 * * *'
+    - cron: '0 12 * * *'
+    - cron: '0 16 * * 0'
   workflow_dispatch:
     inputs:
       weeks:

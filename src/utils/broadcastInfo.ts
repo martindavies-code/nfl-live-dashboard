@@ -127,7 +127,14 @@ export function getVerifiedAnnouncers(
   const competitors = event?.competitions?.[0]?.competitors || []
   const away = competitors.find((c) => c.homeAway === 'away')?.team?.abbreviation || ''
   const home = competitors.find((c) => c.homeAway === 'home')?.team?.abbreviation || ''
-  const crew = findVerifiedCrew(event?.season?.year, event?.week?.number, away, home, event?.date)
+  const crew = findVerifiedCrew(
+    event?.season?.year,
+    event?.week?.number,
+    away,
+    home,
+    event?.date,
+    event?.season?.type
+  )
 
   if (crew) {
     const booth = [crew.playByPlay, ...crew.analysts]
@@ -155,7 +162,7 @@ export function getVerifiedAnnouncers(
   // Derive time & broadcast context if not supplied
   const comp = event?.competitions?.[0]
   const rawBroadcast =
-    comp?.broadcasts?.[0]?.names?.join(', ') ||
+    (comp?.broadcasts || []).flatMap((b) => b.names || []).join(', ') ||
     (event as { broadcast?: string })?.broadcast ||
     ''
   const upperNet = context?.upperNet ?? rawBroadcast.toUpperCase()
@@ -243,7 +250,7 @@ export function getVerifiedAnnouncers(
   }
 
   // All other games (Sunday afternoon CBS/FOX, London games, etc.) remain unpublished — names are NEVER guessed.
-  const weekSources = findWeekAnnouncerSources(event?.season?.year, event?.week?.number)
+  const weekSources = findWeekAnnouncerSources(event?.season?.year, event?.week?.number, event?.season?.type)
   return {
     announcers: {
       ...CREW_TBA,
@@ -260,7 +267,7 @@ export function getVerifiedAnnouncers(
 export function getGameBroadcastDetails(event?: NFLEvent | null): GameBroadcastDetails {
   const comp = event?.competitions?.[0]
   const rawBroadcast =
-    comp?.broadcasts?.[0]?.names?.join(', ') ||
+    (comp?.broadcasts || []).flatMap((b) => b.names || []).join(', ') ||
     (event as { broadcast?: string })?.broadcast ||
     ''
 

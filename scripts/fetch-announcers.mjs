@@ -59,7 +59,7 @@ const KNOWN_SIDELINE_REPORTERS = new Set([
   'Kristina Pink', 'Jen Hale', 'Allison Williams', 'AJ Ross', 'Melanie Collins',
   'Tiffany Blackmon', 'Amanda Balionis', 'Molly McGrath', 'Aditi Kinkhabwala',
   'Sara Walsh', 'Jamie Erdahl', 'Stacey Dales', 'Megan Olivi', 'Lindsay Czarniak',
-  'Sherree Burruss', 'Jenny Dell', 'Jay Feely', 'Ross Tucker',
+  'Sherree Burruss', 'Jenny Dell',
 ])
 
 // Team names mapping to ESPN standard abbreviations

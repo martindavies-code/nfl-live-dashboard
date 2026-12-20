@@ -35,10 +35,12 @@ const argValue = (name, fallback) => {
 }
 const WITHIN_HOURS = Number(argValue('--within-hours', 72))
 const WEEKS_AHEAD = Math.max(1, Number(argValue('--weeks', 2)))
+const ALL_SEASON = args.includes('--all-season')
 const REPORT_FILE = argValue('--report-file', null)
 const UPDATE_REPORT_FILE = argValue('--update-report', null)
 const BASE = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard'
 const KICKOFF_DRIFT_MS = 30 * 60 * 1000
+const DOUBLE_BOOK_WINDOW_MS = 8 * 60 * 60 * 1000
 
 const canonNetwork = (n) => {
   const u = String(n || '').toUpperCase()
@@ -57,12 +59,21 @@ async function fetchJson(url) {
   return res.json()
 }
 
-function summarise(event, season, week) {
+function summarise(event, season, week, seasonType = 2) {
   const comp = event.competitions?.[0]
   const away = normalizeTeamAbbr(comp?.competitors?.find((c) => c.homeAway === 'away')?.team?.abbreviation)
   const home = normalizeTeamAbbr(comp?.competitors?.find((c) => c.homeAway === 'home')?.team?.abbreviation)
   const networks = (comp?.broadcasts || []).flatMap((b) => b.names || []).join(', ')
-  return { season, week, away, home, kickoff: event.date, networks, name: event.shortName || `${away} @ ${home}` }
+  return {
+    season,
+    seasonType,
+    week,
+    away,
+    home,
+    kickoff: event.date,
+    networks,
+    name: event.shortName || `${away} @ ${home}`,
+  }
 }
 
 function loadUpdateReasons() {
@@ -71,8 +82,12 @@ function loadUpdateReasons() {
   try {
     const data = JSON.parse(fs.readFileSync(UPDATE_REPORT_FILE, 'utf8'))
     for (const u of data.unmatched || []) {
-      const key = `${u.season}|${u.week}|${[u.away, u.home].sort().join('|')}`
+      const st = u.seasonType ?? 2
+      const key = `${u.season}|${st}|${u.week}|${[u.away, u.home].sort().join('|')}`
       map.set(key, { reason: u.reason, detail: u.detail })
+      // Legacy fallback key without seasonType
+      const legacyKey = `${u.season}|${u.week}|${[u.away, u.home].sort().join('|')}`
+      if (!map.has(legacyKey)) map.set(legacyKey, { reason: u.reason, detail: u.detail })
     }
   } catch {
     /* ignore malformed update report */
@@ -85,17 +100,10 @@ function writeAuditReport(payload) {
   fs.writeFileSync(REPORT_FILE, JSON.stringify(payload, null, 2), 'utf8')
 }
 
+const entryPeople = (e) => [e.playByPlay, ...(e.analysts || []), ...(e.sideline || [])].filter(Boolean)
+
 /**
  * Pure classification of scheduled games against the registry. Exported for tests.
- *
- * @param {Array} games summarised ESPN games ({season, week, away, home, kickoff, networks, name})
- * @param {object} opts
- * @param {number} opts.now epoch ms to measure kickoff distance from
- * @param {number} opts.withinHours warning window before kickoff
- * @param {Map} opts.updateReasons updater unmatched reasons keyed by season|week|teamA|teamB (sorted teams)
- * @param {Function} opts.findEntry (season, week, away, home) => registry entry | undefined
- * @param {Array} opts.registryEntries registry rows checked against ESPN's schedule
- * @returns {{rows: Array, missingSoon: Array, errors: string[]}}
  */
 export function evaluateGames(
   games,
@@ -110,17 +118,20 @@ export function evaluateGames(
   const errors = []
   const missingSoon = []
   const rows = []
+  const matchedEntries = []
 
   for (const g of games) {
-    const entry = findEntry(g.season, g.week, g.away, g.home)
+    const st = g.seasonType ?? 2
+    const entry = findEntry(g.season, g.week, g.away, g.home, g.kickoff, st)
     const hours = (Date.parse(g.kickoff) - now) / 3600000
     let status = 'verified'
 
     if (!entry) {
       status = hours < -4 ? 'played (no crew recorded)' : 'MISSING'
       if (hours >= -4 && hours <= withinHours) {
-        const key = `${g.season}|${g.week}|${[g.away, g.home].sort().join('|')}`
-        const updateInfo = updateReasons.get(key)
+        const key = `${g.season}|${st}|${g.week}|${[g.away, g.home].sort().join('|')}`
+        const legacyKey = `${g.season}|${g.week}|${[g.away, g.home].sort().join('|')}`
+        const updateInfo = updateReasons.get(key) || updateReasons.get(legacyKey)
         missingSoon.push({
           ...g,
           hours,
@@ -129,6 +140,7 @@ export function evaluateGames(
         })
       }
     } else {
+      matchedEntries.push({ g, entry })
       if (g.networks && canonNetwork(entry.network) !== canonNetwork(g.networks)) {
         status = 'NETWORK MISMATCH'
         errors.push(`${g.name} (W${g.week}): registry says "${entry.network}" but ESPN lists "${g.networks}"`)
@@ -141,16 +153,40 @@ export function evaluateGames(
         )
       }
     }
-    rows.push({ game: `W${g.week} ${g.away}@${g.home}`, kickoff: g.kickoff, network: g.networks || '-', crew: status })
+    rows.push({
+      game: `${st === 3 ? 'PO' : 'W'}${g.week} ${g.away}@${g.home}`,
+      kickoff: g.kickoff,
+      network: g.networks || '-',
+      crew: status,
+    })
+  }
+
+  // Same-day / < 8h double-booking check across matched entries
+  for (let i = 0; i < matchedEntries.length; i++) {
+    for (let j = i + 1; j < matchedEntries.length; j++) {
+      const a = matchedEntries[i]
+      const b = matchedEntries[j]
+      const gapMs = Math.abs(Date.parse(a.g.kickoff) - Date.parse(b.g.kickoff))
+      if (!Number.isFinite(gapMs) || gapMs >= DOUBLE_BOOK_WINDOW_MS) continue
+      const pA = entryPeople(a.entry)
+      const pB = entryPeople(b.entry)
+      const shared = pA.filter((n) => pB.includes(n))
+      if (shared.length > 0) {
+        errors.push(
+          `Double-booking (${(gapMs / 3600000).toFixed(1)}h apart): ${shared.join(', ')} assigned to both W${a.g.week} ${a.g.away}@${a.g.home} and W${b.g.week} ${b.g.away}@${b.g.home}`
+        )
+      }
+    }
   }
 
   // Registry entries in the audited weeks that ESPN doesn't recognise
-  const scheduled = new Set(games.map((g) => `${g.season}|${g.week}|${[g.away, g.home].sort().join('|')}`))
-  const auditedWeeks = new Set(games.map((g) => `${g.season}|${g.week}`))
+  const scheduled = new Set(games.map((g) => `${g.season}|${g.seasonType ?? 2}|${g.week}|${[g.away, g.home].sort().join('|')}`))
+  const auditedWeeks = new Set(games.map((g) => `${g.season}|${g.seasonType ?? 2}|${g.week}`))
   for (const e of registryEntries) {
-    if (!auditedWeeks.has(`${e.season}|${e.week}`)) continue
-    if (!scheduled.has(`${e.season}|${e.week}|${[e.away, e.home].sort().join('|')}`)) {
-      errors.push(`Registry entry ${e.season} W${e.week} ${e.away}@${e.home} is not on ESPN's schedule — wrong teams or week?`)
+    const est = e.seasonType ?? 2
+    if (!auditedWeeks.has(`${e.season}|${est}|${e.week}`)) continue
+    if (!scheduled.has(`${e.season}|${est}|${e.week}|${[e.away, e.home].sort().join('|')}`)) {
+      errors.push(`Registry entry ${e.season} ${est === 3 ? 'PO' : 'W'}${e.week} ${e.away}@${e.home} is not on ESPN's schedule — wrong teams or week?`)
     }
   }
 
@@ -159,14 +195,31 @@ export function evaluateGames(
 
 async function main() {
   const first = await fetchJson(BASE)
-  const targetWeeks = resolveTargetWeeks(first, { weeks: WEEKS_AHEAD })
+  let targetWeeks
+  if (ALL_SEASON) {
+    const season = first.season?.year
+    const currentSt = first.season?.type ?? 2
+    const currentWk = first.week?.number ?? 1
+    targetWeeks = []
+    const regMax = currentSt === 2 ? currentWk : 18
+    for (let wk = 1; wk <= regMax; wk++) {
+      targetWeeks.push({ season, seasonType: 2, week: wk })
+    }
+    if (currentSt === 3) {
+      for (let wk = 1; wk <= currentWk; wk++) {
+        targetWeeks.push({ season, seasonType: 3, week: wk })
+      }
+    }
+  } else {
+    targetWeeks = resolveTargetWeeks(first, { weeks: WEEKS_AHEAD })
+  }
   const updateReasons = loadUpdateReasons()
 
   const games = []
   for (const target of targetWeeks) {
     const isDefault = target.seasonType === (first.season?.type ?? 2) && target.week === first.week?.number
     const data = isDefault ? first : await fetchJson(`${BASE}?seasontype=${target.seasonType}&week=${target.week}`)
-    for (const e of data.events || []) games.push(summarise(e, target.season, target.week))
+    for (const e of data.events || []) games.push(summarise(e, target.season, target.week, target.seasonType))
   }
 
   const { rows, missingSoon, errors } = evaluateGames(games, {
@@ -175,7 +228,13 @@ async function main() {
     updateReasons,
   })
 
-  console.table(rows)
+  if (ALL_SEASON) {
+    const missingPast = rows.filter((r) => r.crew === 'played (no crew recorded)' || r.crew === 'MISSING')
+    console.log(`All-season audit: ${games.length} games across ${targetWeeks.length} week(s), ${games.length - missingPast.length} verified, ${missingPast.length} missing/unrecorded.`)
+    if (missingPast.length) console.table(missingPast)
+  } else {
+    console.table(rows)
+  }
 
   for (const m of missingSoon) {
     const why = m.detail ? `${m.reason} (${m.detail})` : m.reason

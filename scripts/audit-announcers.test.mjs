@@ -89,3 +89,21 @@ test('a verified entry with matching network and kickoff produces no warnings or
   assert.equal(errors.length, 0)
   assert.equal(rows[0].crew, 'verified')
 })
+
+test('same-day double-booking within 8 hours is a hard error', () => {
+  const g1 = game({ away: 'LV', home: 'NYJ', kickoff: '2026-11-01T18:00:00Z', networks: 'FOX', name: 'LV @ NYJ' })
+  const g2 = game({ away: 'LAC', home: 'LAR', kickoff: '2026-11-01T21:05:00Z', networks: 'FOX', name: 'LAC @ LAR' })
+  const findEntry = (_s, _w, away) =>
+    away === 'LV'
+      ? { network: 'FOX', kickoffUtc: g1.kickoff, playByPlay: 'Chris Myers', analysts: ['Jonathan Vilma'], sideline: ['Megan Olivi'] }
+      : { network: 'FOX', kickoffUtc: g2.kickoff, playByPlay: 'Adam Amin', analysts: ['Jonathan Vilma'], sideline: ['Kristina Pink'] }
+  const { errors } = evaluateGames([g1, g2], opts({ findEntry }))
+  assert.equal(errors.length, 1)
+  assert.match(errors[0], /Double-booking.*Jonathan Vilma/)
+})
+
+test('postseason registry entries do not trigger errors when auditing regular season weeks', () => {
+  const registryEntries = [{ season: 2026, seasonType: 3, week: 1, away: 'DAL', home: 'PHI' }]
+  const { errors } = evaluateGames([game({ week: 1, seasonType: 2 })], opts({ registryEntries }))
+  assert.equal(errors.length, 0)
+})

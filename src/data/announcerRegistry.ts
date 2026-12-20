@@ -22,6 +22,8 @@ export interface AnnouncerSource {
 
 export interface VerifiedGameCrew {
   season: number
+  /** ESPN season type: 1 = preseason, 2 = regular season (default), 3 = postseason. */
+  seasonType?: number
   week: number
   /** ESPN abbreviation of the visiting team. */
   away: string
@@ -70,6 +72,351 @@ const SOURCES_WEEK7 = {
 
 
 export const ANNOUNCER_REGISTRY: readonly VerifiedGameCrew[] = [
+  // ---------------------------------------------------------------------------
+  // 2026 — Week 1 (retrospectively verified 2026-12-20)
+  // ---------------------------------------------------------------------------
+  {
+    season: 2026, week: 1, away: 'NE', home: 'SEA', kickoffUtc: '2026-09-10T00:20Z',
+    network: 'NBC',
+    playByPlay: 'Mike Tirico', analysts: ['Cris Collinsworth'], sideline: ['Melissa Stark', 'Kaylee Hartung'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 1 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-1-announcing-schedule-2026.html' }, { label: 'NBC Sports — Sunday Night Football 2026 schedule', url: 'https://www.nbcuniversal.com/article/how-watch-everything-2026-fall-sports-lineup-across-nbcuniversal' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 1, away: 'SF', home: 'LAR', kickoffUtc: '2026-09-11T00:35Z',
+    network: 'Netflix',
+    playByPlay: 'Noah Eagle', analysts: ['Luke Kuechly'], sideline: ['Tom Pelissero', 'MJ Acosta-Ruiz'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 1 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-1-announcing-schedule-2026.html' }, { label: 'Netflix Tudum — NFL on Netflix 2026 schedule', url: 'https://www.netflix.com/tudum/features/nfl-on-netflix-schedule' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 1, away: 'TB', home: 'CIN', kickoffUtc: '2026-09-13T17:00Z',
+    network: 'FOX',
+    playByPlay: 'Kevin Kugler', analysts: ['Daryl Johnston'], sideline: ['Allison Williams'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 1 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-1-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 1 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-1-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 1, away: 'NO', home: 'DET', kickoffUtc: '2026-09-13T17:00Z',
+    network: 'FOX',
+    playByPlay: 'Kenny Albert', analysts: ['Jonathan Vilma'], sideline: ['Megan Olivi'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 1 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-1-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 1 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-1-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 1, away: 'NYJ', home: 'TEN', kickoffUtc: '2026-09-13T17:00Z',
+    network: 'CBS',
+    playByPlay: 'Spero Dedes', analysts: ['Adam Archuleta'], sideline: ['Aditi Kinkhabwala'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 1 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-1-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 1 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-1-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 1, away: 'BAL', home: 'IND', kickoffUtc: '2026-09-13T17:00Z',
+    network: 'CBS',
+    playByPlay: 'Andrew Catalon', analysts: ['Logan Ryan'], sideline: ['AJ Ross'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 1 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-1-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 1 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-1-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 1, away: 'ATL', home: 'PIT', kickoffUtc: '2026-09-13T17:00Z',
+    network: 'FOX',
+    playByPlay: 'Joe Davis', analysts: ['Greg Olsen'], sideline: ['Pam Oliver'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 1 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-1-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 1 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-1-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 1, away: 'CHI', home: 'CAR', kickoffUtc: '2026-09-13T17:00Z',
+    network: 'FOX',
+    playByPlay: 'Adam Amin', analysts: ['Drew Brees'], sideline: ['Kristina Pink'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 1 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-1-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 1 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-1-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 1, away: 'CLE', home: 'JAX', kickoffUtc: '2026-09-13T17:00Z',
+    network: 'CBS',
+    playByPlay: 'Tom McCarthy', analysts: ['Robert Turbin'], sideline: ['Tiffany Blackmon'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 1 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-1-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 1 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-1-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 1, away: 'BUF', home: 'HOU', kickoffUtc: '2026-09-13T17:00Z',
+    network: 'CBS',
+    playByPlay: 'Ian Eagle', analysts: ['Ross Tucker'], sideline: ['Evan Washburn'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 1 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-1-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 1 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-1-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 1, away: 'MIA', home: 'LV', kickoffUtc: '2026-09-13T20:25Z',
+    network: 'FOX',
+    playByPlay: 'Chris Myers', analysts: ['Mark Schlereth'], sideline: ['Jen Hale'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 1 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-1-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 1 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-1-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 1, away: 'GB', home: 'MIN', kickoffUtc: '2026-09-13T20:25Z',
+    network: 'CBS',
+    playByPlay: 'Jim Nantz', analysts: ['J.J. Watt'], sideline: ['Tracy Wolfson'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 1 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-1-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 1 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-1-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 1, away: 'WSH', home: 'PHI', kickoffUtc: '2026-09-13T20:25Z',
+    network: 'FOX',
+    playByPlay: 'Kevin Burkhardt', analysts: ['Tom Brady'], sideline: ['Erin Andrews', 'Tom Rinaldi'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 1 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-1-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 1 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-1-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 1, away: 'ARI', home: 'LAC', kickoffUtc: '2026-09-13T20:25Z',
+    network: 'CBS',
+    playByPlay: 'Kevin Harlan', analysts: ['Trent Green'], sideline: ['Melanie Collins'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 1 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-1-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 1 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-1-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 1, away: 'DAL', home: 'NYG', kickoffUtc: '2026-09-14T00:20Z',
+    network: 'NBC',
+    playByPlay: 'Mike Tirico', analysts: ['Cris Collinsworth'], sideline: ['Melissa Stark'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 1 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-1-announcing-schedule-2026.html' }, { label: 'NBC Sports — Sunday Night Football 2026 schedule', url: 'https://www.nbcuniversal.com/article/how-watch-everything-2026-fall-sports-lineup-across-nbcuniversal' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 1, away: 'DEN', home: 'KC', kickoffUtc: '2026-09-15T00:15Z',
+    network: 'ESPN / ABC',
+    playByPlay: 'Joe Buck', analysts: ['Troy Aikman'], sideline: ['Lisa Salters'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 1 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-1-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 1 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-1-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  // ---------------------------------------------------------------------------
+  // 2026 — Week 2 (retrospectively verified 2026-12-20)
+  // ---------------------------------------------------------------------------
+  {
+    season: 2026, week: 2, away: 'DET', home: 'BUF', kickoffUtc: '2026-09-18T00:15Z',
+    network: 'Amazon Prime Video',
+    playByPlay: 'Al Michaels', analysts: ['Kirk Herbstreit'], sideline: ['Kaylee Hartung'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 2 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-2-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 2 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-2-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 2, away: 'CAR', home: 'ATL', kickoffUtc: '2026-09-20T17:00Z',
+    network: 'FOX',
+    playByPlay: 'Tim Brando', analysts: ['Matt Millen'], sideline: ['Sarah Kustok'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 2 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-2-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 2 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-2-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 2, away: 'MIN', home: 'CHI', kickoffUtc: '2026-09-20T17:00Z',
+    network: 'FOX',
+    playByPlay: 'Joe Davis', analysts: ['Greg Olsen'], sideline: ['Pam Oliver'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 2 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-2-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 2 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-2-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 2, away: 'PHI', home: 'TEN', kickoffUtc: '2026-09-20T17:00Z',
+    network: 'FOX',
+    playByPlay: 'Adam Amin', analysts: ['Drew Brees'], sideline: ['Kristina Pink'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 2 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-2-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 2 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-2-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 2, away: 'PIT', home: 'NE', kickoffUtc: '2026-09-20T17:00Z',
+    network: 'CBS',
+    playByPlay: 'Jim Nantz', analysts: ['J.J. Watt'], sideline: ['Tracy Wolfson'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 2 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-2-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 2 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-2-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 2, away: 'GB', home: 'NYJ', kickoffUtc: '2026-09-20T17:00Z',
+    network: 'FOX',
+    playByPlay: 'Kenny Albert', analysts: ['Jonathan Vilma'], sideline: ['Jen Hale'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 2 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-2-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 2 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-2-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 2, away: 'CLE', home: 'TB', kickoffUtc: '2026-09-20T17:00Z',
+    network: 'CBS',
+    playByPlay: 'Tom McCarthy', analysts: ['Robert Turbin'], sideline: ['Tiffany Blackmon'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 2 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-2-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 2 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-2-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 2, away: 'NO', home: 'BAL', kickoffUtc: '2026-09-20T17:00Z',
+    network: 'CBS',
+    playByPlay: 'Spero Dedes', analysts: ['Adam Archuleta'], sideline: ['Aditi Kinkhabwala'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 2 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-2-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 2 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-2-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 2, away: 'CIN', home: 'HOU', kickoffUtc: '2026-09-20T17:00Z',
+    network: 'CBS',
+    playByPlay: 'Kevin Harlan', analysts: ['Trent Green'], sideline: ['Melanie Collins'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 2 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-2-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 2 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-2-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 2, away: 'JAX', home: 'DEN', kickoffUtc: '2026-09-20T20:05Z',
+    network: 'CBS',
+    playByPlay: 'Ian Eagle', analysts: ['Ross Tucker'], sideline: ['Evan Washburn'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 2 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-2-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 2 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-2-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 2, away: 'LV', home: 'LAC', kickoffUtc: '2026-09-20T20:05Z',
+    network: 'CBS',
+    playByPlay: 'Andrew Catalon', analysts: ['Logan Ryan'], sideline: ['AJ Ross'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 2 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-2-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 2 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-2-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 2, away: 'WSH', home: 'DAL', kickoffUtc: '2026-09-20T20:25Z',
+    network: 'FOX',
+    playByPlay: 'Kevin Burkhardt', analysts: ['Tom Brady'], sideline: ['Erin Andrews', 'Tom Rinaldi'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 2 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-2-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 2 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-2-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 2, away: 'SEA', home: 'ARI', kickoffUtc: '2026-09-20T20:25Z',
+    network: 'FOX',
+    playByPlay: 'Chris Myers', analysts: ['Mark Schlereth'], sideline: ['Megan Olivi'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 2 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-2-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 2 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-2-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 2, away: 'MIA', home: 'SF', kickoffUtc: '2026-09-20T20:25Z',
+    network: 'FOX',
+    playByPlay: 'Kevin Kugler', analysts: ['Daryl Johnston'], sideline: ['Allison Williams'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 2 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-2-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 2 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-2-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 2, away: 'IND', home: 'KC', kickoffUtc: '2026-09-21T00:20Z',
+    network: 'NBC',
+    playByPlay: 'Mike Tirico', analysts: ['Cris Collinsworth'], sideline: ['Melissa Stark'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 2 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-2-announcing-schedule-2026.html' }, { label: 'NBC Sports — Sunday Night Football 2026 schedule', url: 'https://www.nbcuniversal.com/article/how-watch-everything-2026-fall-sports-lineup-across-nbcuniversal' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 2, away: 'NYG', home: 'LAR', kickoffUtc: '2026-09-22T00:15Z',
+    network: 'ESPN / ABC',
+    playByPlay: 'Joe Buck', analysts: ['Troy Aikman'], sideline: ['Lisa Salters'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 2 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-2-announcing-schedule-2026.html' }, { label: 'ESPN Monday Night Football official crew', url: 'https://www.espn.com/nfl' }],
+    verifiedOn: '2026-12-20',
+  },
+  // ---------------------------------------------------------------------------
+  // 2026 — Week 3 (retrospectively verified 2026-12-20)
+  // ---------------------------------------------------------------------------
+  {
+    season: 2026, week: 3, away: 'ATL', home: 'GB', kickoffUtc: '2026-09-25T00:15Z',
+    network: 'Amazon Prime Video',
+    playByPlay: 'Al Michaels', analysts: ['Kirk Herbstreit'], sideline: ['Kaylee Hartung'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 3 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-3-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 3 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-3-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 3, away: 'LAC', home: 'BUF', kickoffUtc: '2026-09-27T17:00Z',
+    network: 'FOX',
+    playByPlay: 'Kevin Burkhardt', analysts: ['Tom Brady'], sideline: ['Erin Andrews', 'Tom Rinaldi'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 3 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-3-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 3 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-3-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 3, away: 'CAR', home: 'CLE', kickoffUtc: '2026-09-27T17:00Z',
+    network: 'FOX',
+    playByPlay: 'Chris Myers', analysts: ['Mark Schlereth'], sideline: ['Jen Hale'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 3 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-3-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 3 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-3-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 3, away: 'NYJ', home: 'DET', kickoffUtc: '2026-09-27T17:00Z',
+    network: 'FOX',
+    playByPlay: 'Adam Amin', analysts: ['Drew Brees'], sideline: ['Kristina Pink'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 3 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-3-announcing-schedule-2026.html' }, { label: 'Detroit Lions — Ways to Watch Jets at Lions Week 3', url: 'https://www.detroitlions.com/news/lions-vs-jets-how-to-watch-listen-and-follow-2026' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 3, away: 'HOU', home: 'IND', kickoffUtc: '2026-09-27T17:00Z',
+    network: 'CBS',
+    playByPlay: 'Tom McCarthy', analysts: ['Robert Turbin'], sideline: ['Tiffany Blackmon'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 3 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-3-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 3 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-3-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 3, away: 'KC', home: 'MIA', kickoffUtc: '2026-09-27T17:00Z',
+    network: 'CBS',
+    playByPlay: 'Kevin Harlan', analysts: ['Trent Green'], sideline: ['Melanie Collins'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 3 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-3-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 3 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-3-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 3, away: 'TEN', home: 'NYG', kickoffUtc: '2026-09-27T17:00Z',
+    network: 'CBS',
+    playByPlay: 'Andrew Catalon', analysts: ['Logan Ryan'], sideline: ['AJ Ross'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 3 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-3-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 3 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-3-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 3, away: 'CIN', home: 'PIT', kickoffUtc: '2026-09-27T17:00Z',
+    network: 'CBS',
+    playByPlay: 'Ian Eagle', analysts: ['Ross Tucker'], sideline: ['Evan Washburn'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 3 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-3-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 3 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-3-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 3, away: 'SEA', home: 'WSH', kickoffUtc: '2026-09-27T17:00Z',
+    network: 'FOX',
+    playByPlay: 'Joe Davis', analysts: ['Greg Olsen'], sideline: ['Pam Oliver'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 3 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-3-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 3 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-3-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 3, away: 'NE', home: 'JAX', kickoffUtc: '2026-09-27T17:00Z',
+    network: 'CBS',
+    playByPlay: 'Spero Dedes', analysts: ['Adam Archuleta'], sideline: ['Aditi Kinkhabwala'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 3 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-3-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 3 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-3-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 3, away: 'ARI', home: 'SF', kickoffUtc: '2026-09-27T20:05Z',
+    network: 'FOX',
+    playByPlay: 'Kevin Kugler', analysts: ['Daryl Johnston'], sideline: ['Allison Williams'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 3 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-3-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 3 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-3-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 3, away: 'MIN', home: 'TB', kickoffUtc: '2026-09-27T20:05Z',
+    network: 'FOX',
+    playByPlay: 'Kenny Albert', analysts: ['Jonathan Vilma'], sideline: ['Megan Olivi'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 3 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-3-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 3 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-3-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 3, away: 'BAL', home: 'DAL', kickoffUtc: '2026-09-27T20:25Z',
+    network: 'CBS',
+    playByPlay: 'Jim Nantz', analysts: ['J.J. Watt'], sideline: ['Tracy Wolfson'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 3 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-3-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 3 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-3-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 3, away: 'LV', home: 'NO', kickoffUtc: '2026-09-27T20:25Z',
+    network: 'CBS',
+    playByPlay: 'Chris Lewis', analysts: ['Luke Kuechly'], sideline: ['Amanda Balionis'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 3 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-3-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 3 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-3-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 3, away: 'LAR', home: 'DEN', kickoffUtc: '2026-09-28T00:20Z',
+    network: 'NBC',
+    playByPlay: 'Mike Tirico', analysts: ['Cris Collinsworth'], sideline: ['Melissa Stark'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 3 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-3-announcing-schedule-2026.html' }, { label: 'NBC Sports — Sunday Night Football 2026 schedule', url: 'https://www.nbcuniversal.com/article/how-watch-everything-2026-fall-sports-lineup-across-nbcuniversal' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 3, away: 'PHI', home: 'CHI', kickoffUtc: '2026-09-29T00:15Z',
+    network: 'ESPN / ABC',
+    playByPlay: 'Joe Buck', analysts: ['Troy Aikman'], sideline: ['Lisa Salters', 'Laura Rutledge'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 3 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-3-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 3 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-3-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
+  },
   // ---------------------------------------------------------------------------
   // 2026 — Week 4
   // ---------------------------------------------------------------------------
@@ -344,23 +691,23 @@ export const ANNOUNCER_REGISTRY: readonly VerifiedGameCrew[] = [
   {
     season: 2026, week: 6, away: 'CHI', home: 'ATL', kickoffUtc: '2026-10-18T17:00:00Z',
     network: 'FOX',
-    playByPlay: 'Adam Amin', analysts: ['Greg Olsen'], sideline: ['Pam Oliver'],
-    sources: [SOURCES_WEEK6],
-    verifiedOn: '2026-10-13',
+    playByPlay: 'Kevin Burkhardt', analysts: ['Tom Brady'], sideline: ['Erin Andrews', 'Tom Rinaldi'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 6 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-6-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 6 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-6-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
   },
   {
     season: 2026, week: 6, away: 'BAL', home: 'CLE', kickoffUtc: '2026-10-18T17:00:00Z',
     network: 'FOX',
-    playByPlay: 'Kevin Burkhardt', analysts: ['Tom Brady'], sideline: ['Erin Andrews', 'Tom Rinaldi'],
-    sources: [SOURCES_WEEK6],
-    verifiedOn: '2026-10-13',
+    playByPlay: 'Kevin Kugler', analysts: ['Daryl Johnston'], sideline: ['Allison Williams'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 6 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-6-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 6 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-6-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
   },
   {
     season: 2026, week: 6, away: 'TEN', home: 'IND', kickoffUtc: '2026-10-18T17:00:00Z',
     network: 'FOX',
-    playByPlay: 'Kevin Kugler', analysts: ['Daryl Johnston'], sideline: ['Allison Williams'],
-    sources: [SOURCES_WEEK6],
-    verifiedOn: '2026-10-13',
+    playByPlay: 'Chris Myers', analysts: ['Jonathan Vilma'], sideline: ['Jen Hale'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 6 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-6-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 6 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-6-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
   },
   {
     season: 2026, week: 6, away: 'NYJ', home: 'NE', kickoffUtc: '2026-10-18T17:00:00Z',
@@ -372,9 +719,9 @@ export const ANNOUNCER_REGISTRY: readonly VerifiedGameCrew[] = [
   {
     season: 2026, week: 6, away: 'NO', home: 'NYG', kickoffUtc: '2026-10-18T17:00:00Z',
     network: 'FOX',
-    playByPlay: 'Chris Myers', analysts: ['Drew Brees'], sideline: ['Kristina Pink'],
-    sources: [SOURCES_WEEK6],
-    verifiedOn: '2026-10-13',
+    playByPlay: 'Adam Amin', analysts: ['Drew Brees'], sideline: ['Kristina Pink'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 6 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-6-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 6 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-6-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
   },
   {
     season: 2026, week: 6, away: 'CAR', home: 'PHI', kickoffUtc: '2026-10-18T17:00:00Z',
@@ -393,9 +740,9 @@ export const ANNOUNCER_REGISTRY: readonly VerifiedGameCrew[] = [
   {
     season: 2026, week: 6, away: 'ARI', home: 'LAR', kickoffUtc: '2026-10-18T20:05:00Z',
     network: 'FOX',
-    playByPlay: 'Kenny Albert', analysts: ['Jonathan Vilma'], sideline: ['Megan Olivi'],
-    sources: [SOURCES_WEEK6],
-    verifiedOn: '2026-10-13',
+    playByPlay: 'Kenny Albert', analysts: ['Greg Olsen'], sideline: ['Pam Oliver'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 6 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-6-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 6 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-6-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
   },
   {
     season: 2026, week: 6, away: 'LAC', home: 'KC', kickoffUtc: '2026-10-18T20:25:00Z',
@@ -421,9 +768,9 @@ export const ANNOUNCER_REGISTRY: readonly VerifiedGameCrew[] = [
   {
     season: 2026, week: 6, away: 'WSH', home: 'SF', kickoffUtc: '2026-10-20T00:15:00Z',
     network: 'ESPN / ABC',
-    playByPlay: 'Joe Buck', analysts: ['Troy Aikman'], sideline: ['Lisa Salters'],
-    sources: [{ label: 'ESPN Monday Night Football official crew', url: 'https://www.espn.com/nfl' }],
-    verifiedOn: '2026-10-13',
+    playByPlay: 'Joe Buck', analysts: ['Troy Aikman'], sideline: ['Lisa Salters', 'Laura Rutledge'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 6 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-6-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 6 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-6-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
   },
   {
     season: 2026, week: 7, away: 'NE', home: 'CHI', kickoffUtc: '2026-10-23T00:15Z',
@@ -527,9 +874,9 @@ export const ANNOUNCER_REGISTRY: readonly VerifiedGameCrew[] = [
   {
     season: 2026, week: 7, away: 'DAL', home: 'PHI', kickoffUtc: '2026-10-27T00:15Z',
     network: 'ESPN / ABC',
-    playByPlay: 'Joe Buck', analysts: ['Troy Aikman'], sideline: ['Lisa Salters'],
-    sources: [{ label: 'ESPN Monday Night Football official crew', url: 'https://www.espn.com/nfl' }],
-    verifiedOn: '2026-10-20',
+    playByPlay: 'Joe Buck', analysts: ['Troy Aikman'], sideline: ['Lisa Salters', 'Laura Rutledge'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 7 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-7-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 7 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-7-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
   },
   // Auto-ingested by scripts/update-announcers.mjs
   {
@@ -598,9 +945,9 @@ export const ANNOUNCER_REGISTRY: readonly VerifiedGameCrew[] = [
   {
     season: 2026, week: 8, away: 'LAC', home: 'LAR', kickoffUtc: '2026-11-01T21:05Z',
     network: 'FOX',
-    playByPlay: 'Adam Amin', analysts: ['Jonathan Vilma'], sideline: ['Kristina Pink'],
-    sources: [{ label: 'Yahoo Sports / Akron Beacon Journal — NFL schedule and announcer pairings for Week 8', url: 'https://sports.yahoo.com/articles/see-full-list-nfl-week-211608334.html' }],
-    verifiedOn: '2026-10-29',
+    playByPlay: 'Adam Amin', analysts: ['Drew Brees'], sideline: ['Kristina Pink'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 8 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-8-announcing-schedule-2026.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 8 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-8-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
   },
   {
     season: 2026, week: 8, away: 'KC', home: 'DEN', kickoffUtc: '2026-11-01T21:25Z',
@@ -661,10 +1008,10 @@ export const ANNOUNCER_REGISTRY: readonly VerifiedGameCrew[] = [
   },
   {
     season: 2026, week: 9, away: 'DET', home: 'MIA', kickoffUtc: '2026-11-08T18:00Z',
-    network: 'FOX',
+    network: 'CBS',
     playByPlay: 'Kevin Harlan', analysts: ['Trent Green'], sideline: ['Melanie Collins'],
-    sources: [{ label: 'Yahoo Sports / Akron Beacon Journal — NFL schedule and announcer pairings for Week 9', url: 'https://sports.yahoo.com/articles/nfl-week-9-announcers-tv-110113252.html' }],
-    verifiedOn: '2026-11-05',
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 9 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-9-announcing-schedule-2026.html' }, { label: 'Yahoo Sports / Akron Beacon Journal — NFL schedule and announcer pairings for Week 9', url: 'https://sports.yahoo.com/articles/nfl-week-9-announcers-tv-110113252.html' }],
+    verifiedOn: '2026-12-20',
   },
   {
     season: 2026, week: 9, away: 'CLE', home: 'NO', kickoffUtc: '2026-11-08T18:00Z',
@@ -725,9 +1072,9 @@ export const ANNOUNCER_REGISTRY: readonly VerifiedGameCrew[] = [
   {
     season: 2026, week: 9, away: 'TB', home: 'CHI', kickoffUtc: '2026-11-09T01:20Z',
     network: 'NBC',
-    playByPlay: 'Mike Tirico', analysts: ['Cris Collinsworth'], sideline: ['Melissa Stark'],
-    sources: [{ label: 'Yahoo Sports / Akron Beacon Journal — NFL schedule and announcer pairings for Week 9', url: 'https://sports.yahoo.com/articles/nfl-week-9-announcers-tv-110113252.html' }],
-    verifiedOn: '2026-11-05',
+    playByPlay: 'Noah Eagle', analysts: ['Cris Collinsworth'], sideline: ['Melissa Stark'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 9 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-9-announcing-schedule-2026.html' }, { label: 'NBC Sports ProFootballTalk — Noah Eagle fills in for Mike Tirico Week 9 SNF', url: 'https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/mike-tirico-will-miss-sunday-nights-bucs-bears-game-due-to-a-health-issue' }],
+    verifiedOn: '2026-12-20',
   },
   {
     season: 2026, week: 9, away: 'BUF', home: 'MIN', kickoffUtc: '2026-11-10T01:15Z',
@@ -923,9 +1270,9 @@ export const ANNOUNCER_REGISTRY: readonly VerifiedGameCrew[] = [
   {
     season: 2026, week: 11, away: 'CIN', home: 'WSH', kickoffUtc: '2026-11-24T01:15Z',
     network: 'ESPN',
-    playByPlay: 'Joe Buck', analysts: ['Troy Aikman'], sideline: ['Lisa Salters'],
-    sources: [{ label: 'Yahoo Sports / Akron Beacon Journal — NFL schedule and announcer pairings for Week 11', url: 'https://sports.yahoo.com/articles/tv-broadcast-maps-announcers-week-152521931.html' }],
-    verifiedOn: '2026-11-19',
+    playByPlay: 'Joe Buck', analysts: ['Troy Aikman'], sideline: ['Lisa Salters', 'Laura Rutledge'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 11 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-11-schedule-2026-tv.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 11 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-11-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
   },
   // 2026 - Week 12 (Thanksgiving week). Verified 2026-11-25 against two or more independent sources per game.
   {
@@ -1087,9 +1434,9 @@ export const ANNOUNCER_REGISTRY: readonly VerifiedGameCrew[] = [
   {
     season: 2026, week: 13, away: 'SF', home: 'NYG', kickoffUtc: '2026-12-06T18:00:00Z',
     network: 'FOX',
-    playByPlay: 'Kevin Burkhardt', analysts: ['Tom Brady'], sideline: ['Erin Andrews', 'Lisa Salters'],
-    sources: [{ label: 'TheListWire / USA Today - NFL Week 13 announcers schedule', url: 'https://thelistwire.usatoday.com/story/sports/2026/11/30/nfl-week-13-announcers-schedule/93010076007/' }],
-    verifiedOn: '2026-12-02',
+    playByPlay: 'Kevin Burkhardt', analysts: ['Tom Brady'], sideline: ['Erin Andrews', 'Tom Rinaldi'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 13 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-13-schedule-2026-tv-announcers.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 13 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-13-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
   },
   {
     season: 2026, week: 13, away: 'LAC', home: 'TB', kickoffUtc: '2026-12-06T18:00:00Z',
@@ -1108,9 +1455,9 @@ export const ANNOUNCER_REGISTRY: readonly VerifiedGameCrew[] = [
   {
     season: 2026, week: 13, away: 'PHI', home: 'ARI', kickoffUtc: '2026-12-06T21:05:00Z',
     network: 'FOX',
-    playByPlay: 'Kevin Kugler', analysts: ['Daryl Johnston'], sideline: ['Kristina Pink'],
-    sources: [{ label: 'TheListWire / USA Today - NFL Week 13 announcers schedule', url: 'https://thelistwire.usatoday.com/story/sports/2026/11/30/nfl-week-13-announcers-schedule/93010076007/' }],
-    verifiedOn: '2026-12-02',
+    playByPlay: 'Kevin Kugler', analysts: ['Daryl Johnston'], sideline: ['Allison Williams'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 13 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-13-schedule-2026-tv-announcers.html' }, { label: 'Programming Insider — NFL 2026 Regular Season Week 13 TV and Announcer Schedule', url: 'https://programminginsider.com/nfl-2026-regular-season-week-13-tv-and-announcer-schedule/' }],
+    verifiedOn: '2026-12-20',
   },
   {
     season: 2026, week: 13, away: 'CAR', home: 'MIN', kickoffUtc: '2026-12-06T21:25:00Z',
@@ -1251,9 +1598,9 @@ export const ANNOUNCER_REGISTRY: readonly VerifiedGameCrew[] = [
   {
     season: 2026, week: 15, away: 'SF', home: 'LAC', kickoffUtc: '2026-12-18T01:15Z',
     network: 'Amazon Prime Video',
-    playByPlay: 'Al Michaels', analysts: ['Kirk Herbstreit'], sideline: [],
-    sources: [{ label: 'Programming Insider', url: 'https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/' }, { label: 'NFL announcer assignments for Week 15 schedule revealed - Yahoo Sports', url: 'https://sports.yahoo.com/nfl/articles/nfl-announcer-assignments-week-15-165040105.html' }],
-    verifiedOn: '2026-12-16',
+    playByPlay: 'Al Michaels', analysts: ['Kirk Herbstreit'], sideline: ['Kaylee Hartung'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 15 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-15-schedule-2026-tv-announcers.html' }, { label: 'Programming Insider', url: 'https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/' }, { label: 'NFL announcer assignments for Week 15 schedule revealed - Yahoo Sports', url: 'https://sports.yahoo.com/nfl/articles/nfl-announcer-assignments-week-15-165040105.html' }],
+    verifiedOn: '2026-12-20',
   },
   {
     season: 2026, week: 15, away: 'MIA', home: 'GB', kickoffUtc: '2026-12-20T18:00Z',
@@ -1272,9 +1619,9 @@ export const ANNOUNCER_REGISTRY: readonly VerifiedGameCrew[] = [
   {
     season: 2026, week: 15, away: 'CLE', home: 'NYG', kickoffUtc: '2026-12-20T18:00Z',
     network: 'CBS',
-    playByPlay: 'Kevin Harlan', analysts: ['Trent Green'], sideline: [],
-    sources: [{ label: 'Programming Insider', url: 'https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/' }, { label: 'NFL announcer assignments for Week 15 schedule revealed - Yahoo Sports', url: 'https://sports.yahoo.com/nfl/articles/nfl-announcer-assignments-week-15-165040105.html' }],
-    verifiedOn: '2026-12-16',
+    playByPlay: 'Kevin Harlan', analysts: ['Trent Green'], sideline: ['Melanie Collins'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 15 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-15-schedule-2026-tv-announcers.html' }, { label: 'Programming Insider', url: 'https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/' }, { label: 'NFL announcer assignments for Week 15 schedule revealed - Yahoo Sports', url: 'https://sports.yahoo.com/nfl/articles/nfl-announcer-assignments-week-15-165040105.html' }],
+    verifiedOn: '2026-12-20',
   },
   {
     season: 2026, week: 15, away: 'BAL', home: 'PIT', kickoffUtc: '2026-12-20T18:00Z',
@@ -1332,6 +1679,51 @@ export const ANNOUNCER_REGISTRY: readonly VerifiedGameCrew[] = [
     sources: [{ label: 'Programming Insider', url: 'https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/' }, { label: 'NFL announcer assignments for Week 15 schedule revealed - Yahoo Sports', url: 'https://sports.yahoo.com/nfl/articles/nfl-announcer-assignments-week-15-165040105.html' }],
     verifiedOn: '2026-12-16',
   },
+  {
+    season: 2026, week: 15, away: 'SEA', home: 'PHI', kickoffUtc: '2026-12-19T22:00Z',
+    network: 'FOX',
+    playByPlay: 'Kevin Burkhardt', analysts: ['Tom Brady'], sideline: ['Erin Andrews', 'Tom Rinaldi'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 15 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-15-schedule-2026-tv-announcers.html' }, { label: 'Programming Insider', url: 'https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/' }, { label: 'NFL announcer assignments for Week 15 schedule revealed - Yahoo Sports', url: 'https://sports.yahoo.com/nfl/articles/nfl-announcer-assignments-week-15-165040105.html' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 15, away: 'CHI', home: 'BUF', kickoffUtc: '2026-12-20T01:20Z',
+    network: 'CBS',
+    playByPlay: 'Jim Nantz', analysts: ['J.J. Watt'], sideline: ['Tracy Wolfson'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 15 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-15-schedule-2026-tv-announcers.html' }, { label: 'Programming Insider', url: 'https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/' }, { label: 'NFL announcer assignments for Week 15 schedule revealed - Yahoo Sports', url: 'https://sports.yahoo.com/nfl/articles/nfl-announcer-assignments-week-15-165040105.html' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 15, away: 'DET', home: 'MIN', kickoffUtc: '2026-12-21T01:20Z',
+    network: 'NBC',
+    playByPlay: 'Mike Tirico', analysts: ['Cris Collinsworth'], sideline: ['Melissa Stark'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 15 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-15-schedule-2026-tv-announcers.html' }, { label: 'Programming Insider', url: 'https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/' }, { label: 'NFL announcer assignments for Week 15 schedule revealed - Yahoo Sports', url: 'https://sports.yahoo.com/nfl/articles/nfl-announcer-assignments-week-15-165040105.html' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 15, away: 'NE', home: 'KC', kickoffUtc: '2026-12-22T01:15Z',
+    network: 'ESPN / ABC',
+    playByPlay: 'Joe Buck', analysts: ['Troy Aikman'], sideline: ['Lisa Salters', 'Laura Rutledge'],
+    sources: [{ label: 'Awful Announcing — Your 2026 NFL Week 15 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-15-schedule-2026-tv-announcers.html' }, { label: 'Programming Insider', url: 'https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/' }, { label: 'NFL announcer assignments for Week 15 schedule revealed - Yahoo Sports', url: 'https://sports.yahoo.com/nfl/articles/nfl-announcer-assignments-week-15-165040105.html' }],
+    verifiedOn: '2026-12-20',
+  },
+  // ---------------------------------------------------------------------------
+  // 2026 — Week 16 (Christmas Day Netflix doubleheader officially announced 2026-12-03)
+  // ---------------------------------------------------------------------------
+  {
+    season: 2026, week: 16, away: 'GB', home: 'CHI', kickoffUtc: '2026-12-25T18:00Z',
+    network: 'Netflix',
+    playByPlay: 'Noah Eagle', analysts: ['Luke Kuechly'], sideline: ['MJ Acosta-Ruiz', 'Tom Pelissero'],
+    sources: [{ label: 'Netflix Tudum — NFL Christmas Gameday 2026 announcers', url: 'https://www.netflix.com/tudum/articles/nfl-christmas-day-2026-announcers' }, { label: 'Bleacher Nation — Bears-Packers Christmas broadcast crew', url: 'https://www.bleachernation.com/bears/2026/12/03/bears-packers-netflix-xmas/' }],
+    verifiedOn: '2026-12-20',
+  },
+  {
+    season: 2026, week: 16, away: 'BUF', home: 'DEN', kickoffUtc: '2026-12-25T21:30Z',
+    network: 'Netflix',
+    playByPlay: 'Ian Eagle', analysts: ['Drew Brees'], sideline: ['Jamie Erdahl', 'Melanie Collins'],
+    sources: [{ label: 'Netflix Tudum — NFL Christmas Gameday 2026 announcers', url: 'https://www.netflix.com/tudum/articles/nfl-christmas-day-2026-announcers' }, { label: 'Bleacher Nation — Bears-Packers Christmas broadcast crew', url: 'https://www.bleachernation.com/bears/2026/12/03/bears-packers-netflix-xmas/' }],
+    verifiedOn: '2026-12-20',
+  },
 ]
 
 /** ESPN abbreviations vary from the UI's sanitised ones (the Patriots display as `FNE`). */
@@ -1346,10 +1738,14 @@ function matchupKey(a: string, b: string): string {
   return [normalizeTeamAbbr(a), normalizeTeamAbbr(b)].sort().join('|')
 }
 
+function entrySeasonType(g: VerifiedGameCrew): number {
+  return g.seasonType ?? 2
+}
+
 /**
- * Strict lookup: matches by season + week + both teams.
+ * Strict lookup: matches by season + seasonType + week + both teams.
  * If season/week are missing from the caller (e.g. lightweight event object or partial feed),
- * resolves by scheduled kickoff date or by unambiguous regular-season matchup.
+ * resolves by scheduled kickoff date.
  * Returns undefined (=> "Crew not yet published") rather than guessing.
  */
 export function findVerifiedCrew(
@@ -1357,14 +1753,20 @@ export function findVerifiedCrew(
   week: number | undefined,
   teamA: string,
   teamB: string,
-  kickoffDate?: string | null
+  kickoffDate?: string | null,
+  seasonType?: number | undefined
 ): VerifiedGameCrew | undefined {
   const key = matchupKey(teamA, teamB)
   if (key === '|') return undefined
 
   if (typeof season === 'number' && typeof week === 'number') {
+    const targetSeasonType = seasonType ?? 2
     return ANNOUNCER_REGISTRY.find(
-      (g) => g.season === season && g.week === week && matchupKey(g.away, g.home) === key
+      (g) =>
+        g.season === season &&
+        entrySeasonType(g) === targetSeasonType &&
+        g.week === week &&
+        matchupKey(g.away, g.home) === key
     )
   }
 
@@ -1381,17 +1783,19 @@ export function findVerifiedCrew(
 }
 
 /**
- * Returns unique source links already recorded for a given season and week.
+ * Returns unique source links already recorded for a given season, week, and seasonType.
  * Used by the UI to link to the week's broadcast source when an individual game crew is not yet published.
  */
 export function findWeekAnnouncerSources(
   season: number | undefined,
-  week: number | undefined
+  week: number | undefined,
+  seasonType?: number | undefined
 ): AnnouncerSource[] {
   if (typeof season !== 'number' || typeof week !== 'number') return []
+  const targetSeasonType = seasonType ?? 2
   const byUrl = new Map<string, AnnouncerSource>()
   for (const g of ANNOUNCER_REGISTRY) {
-    if (g.season !== season || g.week !== week) continue
+    if (g.season !== season || entrySeasonType(g) !== targetSeasonType || g.week !== week) continue
     for (const src of g.sources) {
       if (src.url && !byUrl.has(src.url)) byUrl.set(src.url, src)
     }

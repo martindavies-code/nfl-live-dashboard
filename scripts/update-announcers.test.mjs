@@ -343,3 +343,131 @@ test('Programming Insider weekly URL is predictable and always offered as a cand
   const found = await discoverArticles(15, { season: 2026, fetchFn: failFetch, sourcesFile: '/nonexistent.json' })
   assert.ok(found.some((c) => c.url === url))
 })
+
+test('Adversarial: Programming Insider <br> layout strips local notes and preview prose (no player/city leakage or dropped sidelines)', () => {
+  const html = `<!doctype html><html><head><title>NFL 2026 Regular Season Week 15 TV and Announcer Schedule</title></head><body>
+    <p><strong>San Francisco 49ers</strong> at <strong>Los Angeles Chargers</strong> [Prime Video, 8:15p (ET)/5:15p (PT)]<br>
+    also on KTVU (FOX-2) in San Francisco and KTTV (FOX-11) in Los Angeles<br>
+    <em>Announcers: Al Michaels (play-by-play), Kirk Herbstreit (analyst), Kaylee Hartung (reporter)</em><br>
+    49ers running back Christian McCaffrey draws an 18th-ranked Chargers run defense.</p>
+    <p><strong>Chicago Bears</strong> at <strong>Buffalo Bills</strong> [CBS, 8:20p (ET)]<br>
+    <em>Announcers: Jim Nantz (play-by-play), J.J. Watt (analyst), Tracy Wolfson (reporter)</em><br>
+    Caleb Williams thrives alongside Rome Odunze and Luther Burden III. Statistically dominant.</p>
+    <p><strong>Detroit Lions</strong> at <strong>Minnesota Vikings</strong> [NBC, 8:20p (ET)]<br>
+    <em>Announcers: Mike Tirico (play-by-play), Cris Collinsworth (analyst), Melissa Stark (reporter)</em><br>
+    Echoes of New England. Statistically this matchup is electric.</p>
+    <p><strong>Green Bay Packers</strong> vs. <strong>Chicago Bears</strong> [Netflix, 1:00p (ET)]<br>
+    <em>Announcers: Noah Eagle (play-by-play), Luke Kuechly (analyst), MJ Acosta-Ruiz (reporter), Terry McAulay (rules analyst)</em></p>
+  </body></html>`
+  const art = parseArticle(html, 'https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/')
+
+  const sf = art.pairings.get('LAC|SF')
+  assert.equal(sf?.network, 'Amazon Prime Video')
+  assert.deepEqual(sf?.crew?.sideline, ['Kaylee Hartung'])
+  assert.deepEqual(sf?.crew?.analysts, ['Kirk Herbstreit'])
+
+  const chi = art.pairings.get('BUF|CHI')
+  assert.equal(chi?.network, 'CBS')
+  assert.deepEqual(chi?.crew?.analysts, ['J.J. Watt'])
+  assert.deepEqual(chi?.crew?.sideline, ['Tracy Wolfson'])
+
+  const det = art.pairings.get('DET|MIN')
+  assert.equal(det?.network, 'NBC')
+  assert.deepEqual(det?.crew?.analysts, ['Cris Collinsworth'])
+  assert.deepEqual(det?.crew?.sideline, ['Melissa Stark'])
+
+  const gb = art.pairings.get('CHI|GB')
+  assert.equal(gb?.network, 'Netflix')
+  assert.deepEqual(gb?.crew?.analysts, ['Luke Kuechly'])
+  assert.deepEqual(gb?.crew?.sideline, ['MJ Acosta-Ruiz'])
+})
+
+test('Adversarial: Yahoo / The List Wire multi-element blocks and stray doubled open parens parse cleanly', () => {
+  const listWireHtml = `<!doctype html><html><head><title>NFL Week 15 announcer assignments</title></head><body>
+    <h2>New England Patriots vs. Kansas City Chiefs</h2>
+    <p>Date, channel, time: Dec. 21,ABC/ESPN, 8:15 p.m.</p>
+    <p>Announcers: Joe Buck, Troy Aikman, Lisa Salters, Laura Rutledge</p>
+    <p>Saturday (8:20 p.m. ET): Chicago Bears vs. Buffalo Bills (CBS - (Jim Nantz, J.J. Watt, Tracy Wolfson)</p>
+  </body></html>`
+  const art = parseArticle(listWireHtml, 'https://sports.yahoo.com/nfl/articles/nfl-announcer-assignments-week-15-165040105.html')
+  const mnf = art.pairings.get('KC|NE')
+  assert.equal(mnf?.network, 'ESPN / ABC')
+  assert.equal(mnf?.crew?.playByPlay, 'Joe Buck')
+  assert.deepEqual(mnf?.crew?.analysts, ['Troy Aikman'])
+  assert.deepEqual(mnf?.crew?.sideline, ['Lisa Salters', 'Laura Rutledge'])
+
+  const sat = art.pairings.get('BUF|CHI')
+  assert.equal(sat?.network, 'CBS')
+  assert.equal(sat?.crew?.playByPlay, 'Jim Nantz')
+  assert.deepEqual(sat?.crew?.sideline, ['Tracy Wolfson'])
+})
+
+test('Adversarial: sideline subset agrees and merges fullest list; intra-domain noise does not poison two clean domains; empty sideline is enriched', () => {
+  const full = parseCrew('Joe Buck (play-by-play), Troy Aikman (analyst), Lisa Salters (reporter), Laura Rutledge (reporter)')
+  const subset = parseCrew('Joe Buck, Troy Aikman, Lisa Salters')
+  const empty = parseCrew('Joe Buck (play-by-play), Troy Aikman (analyst)')
+  const conflict = parseCrew('Joe Buck, Troy Aikman, Erin Andrews')
+
+  assert.equal(crewsAgree(full, subset), true)
+  assert.equal(crewsAgree(empty, full), true)
+  assert.equal(crewsAgree(full, conflict), false)
+
+  const artAA = parseArticle(
+    '<p>New England Patriots at Kansas City Chiefs (8:15 p.m., ESPN): Joe Buck (play-by-play), Troy Aikman (analyst), Lisa Salters (reporter), Laura Rutledge (reporter)</p>',
+    'https://awfulannouncing.com/nfl/week-15.html'
+  )
+  const artPI = parseArticle(
+    '<p><strong>New England Patriots</strong> at <strong>Kansas City Chiefs</strong> [ESPN, 8:15p (ET)]<br><em>Announcers: Joe Buck (play-by-play), Troy Aikman (analyst)</em></p>',
+    'https://programminginsider.com/nfl-2026-regular-season-week-15-tv-and-announcer-schedule/'
+  )
+  const badY1 = parseArticle(
+    '<p>Monday (8:15 p.m. ET): New England Patriots vs. Kansas City Chiefs (ESPN - Joe Buck, Troy Aikman, Lisa Salters)</p>',
+    'https://sports.yahoo.com/nfl/articles/y1.html'
+  )
+  const badY2 = parseArticle(
+    '<p>Monday (8:15 p.m. ET): New England Patriots vs. Kansas City Chiefs (ESPN - Chris Fowler, Dan Orlovsky, Laura Rutledge)</p>',
+    'https://sports.yahoo.com/nfl/articles/y2.html'
+  )
+
+  const game = [{ season: 2026, seasonType: 2, week: 15, away: 'NE', home: 'KC', network: 'ESPN / ABC', kickoffUtc: '2026-12-22T01:15Z', key: 'KC|NE' }]
+  const rec = reconcileWeek(game, [artAA, artPI, badY1, badY2], {
+    today: '2026-12-20',
+    checkRegistry: () => undefined,
+  })
+  assert.equal(rec.newEntries.length, 1)
+  assert.deepEqual(rec.newEntries[0].sideline, ['Lisa Salters', 'Laura Rutledge'])
+
+  // Sideline enrichment for existing entry with sideline: []
+  const enrich = reconcileWeek(game, [artAA, artPI], {
+    today: '2026-12-20',
+    checkRegistry: () => ({
+      season: 2026, week: 15, away: 'NE', home: 'KC', kickoffUtc: '2026-12-22T01:15Z',
+      network: 'ESPN / ABC', playByPlay: 'Joe Buck', analysts: ['Troy Aikman'], sideline: [],
+    }),
+  })
+  assert.equal(enrich.newEntries.length, 0)
+  assert.equal(enrich.updatedEntries.length, 1)
+  assert.deepEqual(enrich.updatedEntries[0].sideline, ['Lisa Salters', 'Laura Rutledge'])
+})
+
+test('Adversarial: discovery accepts TheListWire /story/sports/YYYY/ URLs and Awful Announcing WP-JSON API', async () => {
+  const fakeFetch = async (url) => {
+    if (url.includes('awfulannouncing.com/wp-json/wp/v2/posts')) {
+      return new Response(
+        JSON.stringify([{ title: { rendered: 'Your 2026 NFL Week 15 announcing schedule' }, link: 'https://awfulannouncing.com/nfl/week-15-schedule-2026-tv-announcers.html' }]),
+        { status: 200, headers: { 'Content-Type': 'application/json' } }
+      )
+    }
+    if (url.includes('bing.com')) {
+      return new Response(
+        `<rss><channel><item><title>NFL Week 15 announcers schedule</title><link>https://thelistwire.usatoday.com/story/sports/2026/12/15/nfl-week-15-announcers-schedule/93199999007/</link></item></channel></rss>`,
+        { status: 200 }
+      )
+    }
+    return new Response('', { status: 404 })
+  }
+  const found = await discoverArticles(15, { season: 2026, fetchFn: fakeFetch, sourcesFile: '/nonexistent.json' })
+  const urls = found.map((c) => c.url)
+  assert.ok(urls.includes('https://awfulannouncing.com/nfl/week-15-schedule-2026-tv-announcers.html'))
+  assert.ok(urls.includes('https://thelistwire.usatoday.com/story/sports/2026/12/15/nfl-week-15-announcers-schedule/93199999007/'))
+})
