@@ -927,8 +927,8 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
     kickoffUtc: '2026-11-29T18:00Z',
   },
   '2026_REG_12_BAL_HOU': {
-    videoId: 'JbQ4MwDdxSU',
-    title: 'Texans vs. Ravens | NFL Week 12 Game Highlights',
+    videoId: '2UOGxHxrq1w',
+    title: 'Baltimore Ravens vs. Houston Texans Game Highlights | NFL 2026 Season Week 12',
     kickoffUtc: '2026-11-29T18:00Z',
   },
   '2026_REG_12_NE_LAC': {
@@ -1111,12 +1111,22 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
   },
 
   // =========================================================================
-  // 2026 Regular Season - Week 15 (1 Official NFL Highlights)
+  // 2026 Regular Season - Week 15 (3 Official NFL Highlights)
   // =========================================================================
   '2026_REG_15_SF_LAC': {
     videoId: 'I7XjR4jjWFE',
     title: 'San Francisco 49ers vs Los Angeles Chargers Highlights | 2026 NFL Season Week 15',
     kickoffUtc: '2026-12-18T01:15Z',
+  },
+  '2026_REG_15_SEA_PHI': {
+    videoId: 'NE_wLPHhCcE',
+    title: 'Seattle Seahawks vs Philadelphia Eagles Game Highlights | 2026 NFL Season Week 15',
+    kickoffUtc: '2026-12-19T22:00Z',
+  },
+  '2026_REG_15_CHI_BUF': {
+    videoId: 'V1hrKd8DQQU',
+    title: 'Chicago Bears vs Buffalo Bills Game Highlights | 2026 NFL Season Week 15',
+    kickoffUtc: '2026-12-20T01:20Z',
   },
 
 }
