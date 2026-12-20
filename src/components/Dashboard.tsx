@@ -815,8 +815,8 @@ export const Dashboard: React.FC = () => {
         </div>
       )}
 
-      {/* HEADER: Sleek, Purposeful, Zero Redundant Clutter */}
-      <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#0b0f19]/90 backdrop-blur-xl">
+      {/* HEADER: Normal flow on mobile so it scrolls away cleanly and lets mobile browsers hide the URL bar; sticky on desktop */}
+      <header className="border-b border-white/[0.08] bg-[#0b0f19] desktop-sticky:sticky desktop-sticky:top-0 desktop-sticky:z-50 desktop-sticky:bg-[#0b0f19]/90 desktop-sticky:backdrop-blur-xl">
         <div className="mx-auto max-w-7xl px-3 sm:px-8 lg:px-12">
           {/* Main Bar: Brand on Left, Action Controls on Right */}
           <div className="flex h-14 sm:h-16 items-center justify-between gap-2.5 sm:gap-4">
@@ -1098,7 +1098,7 @@ export const Dashboard: React.FC = () => {
         )}
 
         {/* SECTION 2: SLATE DIRECTORY TOOLBAR */}
-        <section className="space-y-5 scroll-mt-24" aria-labelledby="all-matchups-title">
+        <section className="space-y-5 scroll-mt-4 desktop-sticky:scroll-mt-24" aria-labelledby="all-matchups-title">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
             <div className="space-y-0.5">
               <div className="flex items-center gap-2">

@@ -5,6 +5,11 @@
   --breakpoint-xs: 480px;
 }
 
+/* Keep the top header sticky only on desktop/tablet viewports with enough width and height.
+   On mobile portrait (<640px) and phone landscape (<500px tall), it stays in normal flow so it
+   scrolls off the top of the screen and allows mobile browsers to collapse the URL bar. */
+@custom-variant desktop-sticky (@media (min-width: 640px) and (min-height: 500px));
+
 :root {
   scrollbar-width: thin;
   scrollbar-color: #1e293b #090d16;
