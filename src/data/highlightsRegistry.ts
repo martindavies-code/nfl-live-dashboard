@@ -1111,7 +1111,7 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
   },
 
   // =========================================================================
-  // 2026 Regular Season - Week 15 (3 Official NFL Highlights)
+  // 2026 Regular Season - Week 15 (15 Official NFL Highlights)
   // =========================================================================
   '2026_REG_15_SF_LAC': {
     videoId: 'I7XjR4jjWFE',
@@ -1127,6 +1127,66 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
     videoId: 'V1hrKd8DQQU',
     title: 'Chicago Bears vs Buffalo Bills Game Highlights | 2026 NFL Season Week 15',
     kickoffUtc: '2026-12-20T01:20Z',
+  },
+  '2026_REG_15_MIA_GB': {
+    videoId: 'Oy1MzTjWU7M',
+    title: 'Miami Dolphins vs Green Bay Packers Game Highlights | 2026 NFL Season Week 15',
+    kickoffUtc: '2026-12-20T18:00Z',
+  },
+  '2026_REG_15_IND_TEN': {
+    videoId: 'NC6fuHhQTbs',
+    title: 'Indianapolis Colts vs Tennessee Titans Game Highlights | 2026 NFL Season Week 15',
+    kickoffUtc: '2026-12-20T18:00Z',
+  },
+  '2026_REG_15_CLE_NYG': {
+    videoId: 'qI6R5ZwvhF0',
+    title: 'Cleveland Browns vs. New York Giants Game Highlights | 2026 NFL Season Week 15',
+    kickoffUtc: '2026-12-20T18:00Z',
+  },
+  '2026_REG_15_NO_TB': {
+    videoId: 'J7BMtjDnn74',
+    title: 'New Orleans Saints vs. Tampa Bay Buccaneers Game Highlights | 2026 NFL Season Week 15',
+    kickoffUtc: '2026-12-20T18:00Z',
+  },
+  '2026_REG_15_BAL_PIT': {
+    videoId: 'HAmST8frwbQ',
+    title: 'Baltimore Ravens vs. Pittsburgh Steelers Game Highlights | 2026 NFL Season Week 15',
+    kickoffUtc: '2026-12-20T18:00Z',
+  },
+  '2026_REG_15_ATL_WSH': {
+    videoId: 'c3ZTkL1XTfw',
+    title: 'Atlanta Falcons vs Washington Commanders Game Highlights | 2026 NFL Season Week 15',
+    kickoffUtc: '2026-12-20T18:00Z',
+  },
+  '2026_REG_15_CIN_CAR': {
+    videoId: 'dypMzlJo25k',
+    title: 'Cincinnati Bengals vs Carolina Panthers Game Highlights | 2026 NFL Season Week 15',
+    kickoffUtc: '2026-12-20T18:00Z',
+  },
+  '2026_REG_15_JAX_HOU': {
+    videoId: '7sLxoapGr04',
+    title: 'Jacksonville Jaguars vs Houston Texans Game Highlights | 2026 NFL Season Week 15',
+    kickoffUtc: '2026-12-20T18:00Z',
+  },
+  '2026_REG_15_NYJ_ARI': {
+    videoId: 'T1DK0XWFrQI',
+    title: 'New York Jets vs Arizona Cardinals Game Highlights | 2026 NFL Season Week 15',
+    kickoffUtc: '2026-12-20T21:05Z',
+  },
+  '2026_REG_15_DEN_LV': {
+    videoId: 'gkGh-ljz17E',
+    title: 'Denver Broncos vs Las Vegas Raiders Game Highlights | 2026 NFL Season Week 15',
+    kickoffUtc: '2026-12-20T21:25Z',
+  },
+  '2026_REG_15_DAL_LAR': {
+    videoId: 'gPC2OFY3g_s',
+    title: 'Dallas Cowboys vs. Los Angeles Rams Game Highlights | 2026 NFL Season Week 15',
+    kickoffUtc: '2026-12-20T21:25Z',
+  },
+  '2026_REG_15_DET_MIN': {
+    videoId: 'y_EQCXt68iE',
+    title: 'Detroit Lions vs Minnesota Vikings Game Highlights | 2026 NFL Season Week 15',
+    kickoffUtc: '2026-12-21T01:20Z',
   },
 
 }
