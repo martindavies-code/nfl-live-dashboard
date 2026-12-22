@@ -1111,7 +1111,7 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
   },
 
   // =========================================================================
-  // 2026 Regular Season - Week 15 (15 Official NFL Highlights)
+  // 2026 Regular Season - Week 15 (16 Official NFL Highlights)
   // =========================================================================
   '2026_REG_15_SF_LAC': {
     videoId: 'I7XjR4jjWFE',
@@ -1187,6 +1187,11 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
     videoId: 'y_EQCXt68iE',
     title: 'Detroit Lions vs Minnesota Vikings Game Highlights | 2026 NFL Season Week 15',
     kickoffUtc: '2026-12-21T01:20Z',
+  },
+  '2026_REG_15_NE_KC': {
+    videoId: 'twapPFezhe0',
+    title: 'New England Patriots vs Kansas City Chiefs Game Highlights | 2026 NFL Season Week 15',
+    kickoffUtc: '2026-12-22T01:15Z',
   },
 
 }
