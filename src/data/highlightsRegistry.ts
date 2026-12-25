@@ -1194,6 +1194,15 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
     kickoffUtc: '2026-12-22T01:15Z',
   },
 
+  // =========================================================================
+  // 2026 Regular Season - Week 16 (1 Official NFL Highlights)
+  // =========================================================================
+  '2026_REG_16_HOU_PHI': {
+    videoId: 'RgYkDUNpU20',
+    title: 'Houston Texans vs Philadelphia Eagles Game Highlights | 2026 NFL Season Week 16',
+    kickoffUtc: '2026-12-25T01:15Z',
+  },
+
 }
 
 /**
