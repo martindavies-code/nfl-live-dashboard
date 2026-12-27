@@ -18,8 +18,8 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
   // 2026 Regular Season - Week 1 (16 Official NFL Highlights)
   // =========================================================================
   '2026_REG_1_NE_SEA': {
-    videoId: 'ksG9O8PHXbI',
-    title: 'Seattle Seahawks vs New England Patriots | Super Bowl LX Game Highlights',
+    videoId: 'hyEng1b5j8o',
+    title: 'New England Patriots vs. Seattle Seahawks Game Highlights Week 1 | NFL 2026',
     kickoffUtc: '2026-09-10T00:20Z',
   },
   '2026_REG_1_SF_LAR': {
@@ -1195,7 +1195,7 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
   },
 
   // =========================================================================
-  // 2026 Regular Season - Week 16 (4 Official NFL Highlights)
+  // 2026 Regular Season - Week 16 (6 Official NFL Highlights)
   // =========================================================================
   '2026_REG_16_HOU_PHI': {
     videoId: 'RgYkDUNpU20',
@@ -1216,6 +1216,16 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
     videoId: '4S-OBlE3pSU',
     title: 'Los Angeles Rams vs Seattle Seahawks Game Highlights | 2026 NFL Season Week 16 Christmas Day',
     kickoffUtc: '2026-12-26T01:15Z',
+  },
+  '2026_REG_16_CIN_IND': {
+    videoId: 'od_-0cyY_Ec',
+    title: 'Cincinnati Bengals vs Indianapolis Colts Game Highlights | 2026 NFL Season Week 16',
+    kickoffUtc: '2026-12-26T21:30Z',
+  },
+  '2026_REG_16_WSH_MIN': {
+    videoId: 'Und6KgNjUcM',
+    title: 'Washington Commanders vs Minnesota Vikings Game Highlights | 2026 NFL Season Week 16',
+    kickoffUtc: '2026-12-27T01:00Z',
   },
 
 }
