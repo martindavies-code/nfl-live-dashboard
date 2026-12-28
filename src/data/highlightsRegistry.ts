@@ -1195,7 +1195,7 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
   },
 
   // =========================================================================
-  // 2026 Regular Season - Week 16 (6 Official NFL Highlights)
+  // 2026 Regular Season - Week 16 (14 Official NFL Highlights)
   // =========================================================================
   '2026_REG_16_HOU_PHI': {
     videoId: 'RgYkDUNpU20',
@@ -1226,6 +1226,46 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
     videoId: 'Und6KgNjUcM',
     title: 'Washington Commanders vs Minnesota Vikings Game Highlights | 2026 NFL Season Week 16',
     kickoffUtc: '2026-12-27T01:00Z',
+  },
+  '2026_REG_16_TB_ATL': {
+    videoId: '9coafCIkYWY',
+    title: 'Tampa Bay Buccaneers vs. Atlanta Falcons Game Highlights | NFL 2026 Season Week 16',
+    kickoffUtc: '2026-12-27T18:00Z',
+  },
+  '2026_REG_16_LAC_MIA': {
+    videoId: 'ThtkkfVwkDA',
+    title: 'Los Angeles Chargers vs Miami Dolphins Game Highlights | 2026 NFL Season Week 16',
+    kickoffUtc: '2026-12-27T18:00Z',
+  },
+  '2026_REG_16_NE_NYJ': {
+    videoId: 'YRPa8wMpGJ8',
+    title: 'New England Patriots vs. New York Jets Game Highlights | 2026 NFL Season Week 16',
+    kickoffUtc: '2026-12-27T18:00Z',
+  },
+  '2026_REG_16_CAR_PIT': {
+    videoId: 'LbO2p8FhA5I',
+    title: 'Carolina Panthers vs. Pittsburgh Steelers Game Highlights | 2026 NFL Season Week 16',
+    kickoffUtc: '2026-12-27T18:00Z',
+  },
+  '2026_REG_16_CLE_BAL': {
+    videoId: 'j6oY1qLPcr4',
+    title: 'Cleveland Browns vs Baltimore Ravens Game Highlights | 2026 NFL Season Week 16',
+    kickoffUtc: '2026-12-27T18:00Z',
+  },
+  '2026_REG_16_TEN_LV': {
+    videoId: 'BKL-vXPyBV0',
+    title: 'Tennessee Titans vs Las Vegas Raiders Game Highlights | 2026 NFL Season Week 16',
+    kickoffUtc: '2026-12-27T21:05Z',
+  },
+  '2026_REG_16_SF_KC': {
+    videoId: 'PcIhkFSZA_k',
+    title: 'San Francisco 49ers vs. Kansas City Chiefs Game Highlights | NFL 2026 Season Week 16',
+    kickoffUtc: '2026-12-27T21:25Z',
+  },
+  '2026_REG_16_JAX_DAL': {
+    videoId: 'NedkF2zVDsE',
+    title: 'Jacksonville Jaguars vs Dallas Cowboys Game Highlights | 2026 NFL Season Week 16',
+    kickoffUtc: '2026-12-28T01:20Z',
   },
 
 }
