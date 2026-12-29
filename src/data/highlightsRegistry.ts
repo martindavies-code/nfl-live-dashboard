@@ -1195,7 +1195,7 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
   },
 
   // =========================================================================
-  // 2026 Regular Season - Week 16 (14 Official NFL Highlights)
+  // 2026 Regular Season - Week 16 (16 Official NFL Highlights)
   // =========================================================================
   '2026_REG_16_HOU_PHI': {
     videoId: 'RgYkDUNpU20',
@@ -1252,6 +1252,11 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
     title: 'Cleveland Browns vs Baltimore Ravens Game Highlights | 2026 NFL Season Week 16',
     kickoffUtc: '2026-12-27T18:00Z',
   },
+  '2026_REG_16_ARI_NO': {
+    videoId: 'prH9hmNuHlk',
+    title: 'Arizona Cardinals vs. New Orleans Saints Game Highlights | NFL 2026 Season Week 16',
+    kickoffUtc: '2026-12-27T18:00Z',
+  },
   '2026_REG_16_TEN_LV': {
     videoId: 'BKL-vXPyBV0',
     title: 'Tennessee Titans vs Las Vegas Raiders Game Highlights | 2026 NFL Season Week 16',
@@ -1266,6 +1271,11 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
     videoId: 'NedkF2zVDsE',
     title: 'Jacksonville Jaguars vs Dallas Cowboys Game Highlights | 2026 NFL Season Week 16',
     kickoffUtc: '2026-12-28T01:20Z',
+  },
+  '2026_REG_16_NYG_DET': {
+    videoId: 'rx1GOtYjOzI',
+    title: 'New York Giants vs Detroit Lions Game Highlights | 2026 NFL Season Week 16',
+    kickoffUtc: '2026-12-29T01:15Z',
   },
 
 }
