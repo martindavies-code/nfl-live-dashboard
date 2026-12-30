@@ -1922,6 +1922,21 @@ export const ANNOUNCER_REGISTRY: readonly VerifiedGameCrew[] = [
     sources: [{ label: 'Your 2026 NFL Week 17 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-17-schedule-2026-tv-announcers.html' }, { label: 'See the full list of NFL Week 17 announcer assignments - Yahoo Sports', url: 'https://sports.yahoo.com/nfl/articles/see-full-list-nfl-week-203017902.html' }],
     verifiedOn: '2026-12-30',
   },
+  // Auto-ingested by scripts/update-announcers.mjs
+  {
+    season: 2026, week: 17, away: 'SEA', home: 'CAR', kickoffUtc: '2027-01-03T18:00Z',
+    network: 'CBS',
+    playByPlay: 'Jim Nantz', analysts: ['J.J. Watt'], sideline: ['Tracy Wolfson'],
+    sources: [{ label: 'Your 2026 NFL Week 17 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-17-schedule-2026-tv-announcers.html' }, { label: 'NFL Week 17 announcers revealed - Yahoo Sports', url: 'https://sports.yahoo.com/nfl/articles/nfl-week-17-announcers-revealed-220030237.html' }],
+    verifiedOn: '2026-12-30',
+  },
+  {
+    season: 2026, week: 17, away: 'PHI', home: 'SF', kickoffUtc: '2027-01-03T21:25Z',
+    network: 'FOX',
+    playByPlay: 'Adam Amin', analysts: ['Drew Brees'], sideline: ['Kristina Pink'],
+    sources: [{ label: 'Your 2026 NFL Week 17 announcing schedule', url: 'https://awfulannouncing.com/nfl/week-17-schedule-2026-tv-announcers.html' }, { label: 'NFL Week 17 announcers revealed - Yahoo Sports', url: 'https://sports.yahoo.com/nfl/articles/nfl-week-17-announcers-revealed-220030237.html' }],
+    verifiedOn: '2026-12-30',
+  },
 ]
 
 /** ESPN abbreviations vary from the UI's sanitised ones (the Patriots display as `FNE`). */
