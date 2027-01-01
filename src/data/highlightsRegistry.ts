@@ -1278,6 +1278,15 @@ export const HIGHLIGHTS_REGISTRY: Record<string, RegisteredHighlight> = {
     kickoffUtc: '2026-12-29T01:15Z',
   },
 
+  // =========================================================================
+  // 2026 Regular Season - Week 17 (1 Official NFL Highlights)
+  // =========================================================================
+  '2026_REG_17_BAL_CIN': {
+    videoId: 'gHRX_kkJCtE',
+    title: 'Baltimore Ravens vs Cincinnati Bengals Game Highlights | 2026 NFL Season Week 17',
+    kickoffUtc: '2027-01-01T01:15Z',
+  },
+
 }
 
 /**
